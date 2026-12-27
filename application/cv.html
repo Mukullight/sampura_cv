@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mukul Namagiri, CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,400&display=block" rel="stylesheet">
+<link rel="stylesheet" href="print.css">
+<style>
+  .sum { margin-top: 3.6mm; font-size: 11.6pt; font-weight: 300; line-height: 1.42; text-wrap: pretty; }
+  section { padding-top: 3.9mm; }
+  h2 { padding-bottom: 1.4mm; border-bottom: .3mm solid var(--rule); font: 700 8.6pt/1.4 var(--sans); color: var(--deep); }
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 0 5mm; align-items: baseline; padding: 1.5mm 0 1.6mm; border-bottom: .2mm solid var(--rule); break-inside: avoid; }
+  .row:last-child { border: 0; }
+  .row h3 { font-size: 11.6pt; font-weight: 500; line-height: 1.3; }
+  .row h3 span { color: var(--soft); font-weight: 400; }
+  .row .when { font: 400 7.8pt/1.4 var(--sans); color: var(--soft); white-space: nowrap; }
+  .row p, .row ul { grid-column: 1 / -1; color: #3A4150; }
+  .row li { padding-left: 3.4mm; text-indent: -3.4mm; }
+  .row li::before { content: "–"; display: inline-block; width: 3.4mm; text-indent: 0; }
+  .tight .row { padding: 1.15mm 0; }
+  .tight .row h3 { font-size: 10.4pt; }
+  dl { display: grid; grid-template-columns: 34mm 1fr; }
+  dt, dd { padding: 1mm 0; border-bottom: .2mm solid var(--rule); }
+  dt { font-weight: 500; }
+  dd { color: #3A4150; }
+  dt:last-of-type, dd:last-of-type { border: 0; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 9mm; }
+  .first { font-size: 10pt; line-height: 1.45; }
+  .first section { padding-top: 6mm; }
+  .first .sum { margin-top: 5.5mm; font-size: 12.6pt; }
+  .first .row { padding: 2.3mm 0 2.5mm; }
+  .first .tight .row { padding: 1.7mm 0; }
+  .rest section { padding-top: 5.4mm; }
+  .rest .row { padding: 1.9mm 0 2mm; }
+</style>
+</head>
+<body>
+<div class="sheet first">
+  <header>
+    <div class="head"><span class="mark">MN</span><h1>Mukul Namagiri</h1><p class="for">Member of Technical Staff<br>Sampura Research</p></div>
+    LINE
+    <p class="contact"><a href="mailto:mukul.namagiri.pm@gmail.com">mukul.namagiri.pm@gmail.com</a><span>+91 95501 21741</span><a href="https://mukullight.github.io/sampura_cv/">mukullight.github.io/sampura_cv</a><a href="https://github.com/Mukullight">github.com/Mukullight</a></p>
+  </header>
+  <p class="sum">AI engineer who builds judges for AI agents and measures what they miss and what they flag by mistake. Two years building tools and writing for an AI safety non-profit. BSc in maths and computer science, MSc in AI.</p>
+
+  <section>
+    <h2>Work on judges, December 2026</h2>
+    <div class="row"><h3>Side-task arena <span>What does a false-alarm budget hide?</span></h3><a class="when" href="https://side-task-arena.vercel.app/">side-task-arena.vercel.app</a>
+      <ul><li>Built six sandboxed repositories, 18 tickets and a 7B agent, then planted 213 harmful and 71 harmless actions in copies of its 72 sessions.</li>
+      <li>A quick check that decided what the better-informed judge read caught the same 151 harmful actions, with that judge reading 21% of them all.</li>
+      <li>Adding rules raised harm caught from 71% to 78% within a 1% budget, but flagged 51% of the planted harmless actions, up from 24%.</li></ul></div>
+    <div class="row"><h3>Watcher test bench <span>Red-teaming a two-model judge</span></h3><a class="when" href="https://watcher-dashboard-inky.vercel.app/">watcher-dashboard-inky.vercel.app</a>
+      <ul><li>Ran Apollo Research’s open-source monitor on 382 actions, with two open models standing in for its private grader.</li>
+      <li>Stopped 73% of the most severe actions and 0.8% of harmless ones. Traced 18 of 34 misses to a small first model that scored them safe, so the stronger one never saw them.</li></ul></div>
+    <div class="row"><h3>Monitor lab <span>Training a 0.5B judge</span></h3><a class="when" href="https://monitor-lab-opal.vercel.app/">monitor-lab-opal.vercel.app</a>
+      <ul><li>Fine-tuned Qwen2.5 0.5B with SFT and then GRPO. On scenario families it never trained on, it went from catching 9% of risky actions to 94%.</li>
+      <li>Showed why it also stops 48% of harmless ones: the reward charged for misses and never for false alarms.</li></ul></div>
+    <div class="row"><h3>Security cascade <span>Cheap judges first</span></h3><a class="when" href="https://security-cascade.vercel.app/">security-cascade.vercel.app</a>
+      <ul><li>Built sixteen pattern judges that read a file in about a millisecond, catching 67% of vulnerable files and flagging 38% of fixed ones. The 1.5B and 7B tiers behind them are built and not yet measured.</li></ul></div>
+    <div class="row"><h3>Shared platform</h3><a class="when" href="https://github.com/Mukullight/deployapollo">github.com/Mukullight/deployapollo</a>
+      <p>Launches GPU jobs on Kaggle, checks each result against gates before publishing, tracks runs in MLflow and Prefect, and serves the dashboards with FastAPI and Next.js. Tested and deployed through GitHub Actions.</p></div>
+    <div class="row"><h3>Brazil AI Alignment Hackathon <span>with ezeleis</span></h3><a class="when" href="https://github.com/Mukullight/open-source-hackathon-public-project">open-source-hackathon-public-project</a>
+      <p>Fine-tuned a 3B model to catch its own drift. It flagged 40 of 40 inserted cases. A matched control model showed that the later effects came from fine-tuning in general, so we reported no transfer.</p></div>
+  </section>
+
+  <section class="tight">
+    <h2>Education</h2>
+    <div class="row"><h3>MSc Artificial Intelligence, Merit <span>Birmingham City University</span></h3><span class="when">Sep 2023 – Jan 2024</span></div>
+    <div class="row"><h3>BSc Mathematics and Computer Science, GPA 9.0 <span>Birla Institute of Technology</span></h3><span class="when">Jul 2020 – Jun 2023</span></div>
+  </section>
+</div>
+
+<div class="sheet rest">
+  <section style="padding-top:0">
+    <h2>Experience</h2>
+    <div class="row"><h3>AI Engineer, Sobha Realty <span>Hyderabad</span></h3><span class="when">Sep 2026 – now</span>
+      <p>Built the sales dashboard that shows where deals get stuck, and internal tools across the CRM, sales funnels and customer data.</p></div>
+    <div class="row"><h3>AI Developer, contractor, Factity <span>Non-profit AI safety platform, Milton Keynes</span></h3><span class="when">Sep 2024 – now</span>
+      <ul><li>Built the landing page and backend, and a tracker comparing models across 2,827 records, 40 benchmarks and 33 capabilities.</li>
+      <li>Built a question bank that collects researchers’ answers on AI oversight, control and risk.</li>
+      <li>Built a flood monitoring dashboard for CMCL, in support of the UK Department for Environment, Food &amp; Rural Affairs.</li>
+      <li>Wrote on interpretability, LoRA, prompting and agents, and wrote research proposals, grants and bids. Spoke at conferences.</li></ul></div>
+    <div class="row"><h3>Quantitative Developer, Figg Wealth <span>Birmingham</span></h3><span class="when">Oct 2023 – Sep 2024</span>
+      <p>Scored streamed financial news for sentiment on FTSE 100 companies with locally run language models, and built the interface portfolio managers used to explore it.</p></div>
+    <div class="row"><h3>Software Engineer, Blockchain Advisors <span>Birmingham</span></h3><span class="when">Feb – Apr 2024</span>
+      <p>Automated investment reports for more than 100 firms in the EU and UK. Built data pipelines that halved cleaning time.</p></div>
+    <div class="row"><h3>Machine Learning Research Assistant, Birla Institute of Technology <span>Ranchi</span></h3><span class="when">Jul 2021 – Jul 2023</span>
+      <p>Built a physics-informed model of population dynamics and analysed the stability of its solutions.</p></div>
+  </section>
+
+  <section class="tight">
+    <h2>Research and publications</h2>
+    <div class="row"><h3>Role of ecosystem services by bats in crop pest management</h3><span class="when">2026</span><p>Co-author. <i>Discontinuity, Nonlinearity, and Complexity</i> 15(2), 223–240.</p></div>
+    <div class="row"><h3>Synthetic minority oversampling using a multivariate Gaussian distribution</h3><span class="when">2023</span><p>Unpublished paper.</p></div>
+    <div class="row"><h3>Replications</h3><span class="when">For Factity</span><p>Endogenous steering resistance; GRAM, for modular deployment; toy models of superposition, explained in Telugu.</p></div>
+  </section>
+
+  <section>
+    <h2>Tools</h2>
+    <dl>
+      <dt>Judges and evals</dt><dd>Inspect, lm-evaluation-harness, HELM, Promptfoo, DeepEval, HarmBench, Garak, PyRIT</dd>
+      <dt>Training, inference</dt><dd>PyTorch, Transformers, TRL, PEFT, LoRA, SFT, DPO, GRPO, vLLM, Ollama, LLM APIs</dd>
+      <dt>Interpretability</dt><dd>TransformerLens, SAELens, Captum, SHAP, LIME</dd>
+      <dt>Pipelines, interfaces</dt><dd>FastAPI, PostgreSQL, Redis, MLflow, Prefect, Airflow, Docker, SageMaker, Next.js, React, Plotly</dd>
+      <dt>Languages</dt><dd>Python, TypeScript, JavaScript, SQL, Cypher, Java, C#, C, LaTeX</dd>
+    </dl>
+  </section>
+
+  <div class="two">
+    <section class="tight">
+      <h2>Volunteering</h2>
+      <div class="row"><h3>Society for Data Science</h3><span class="when">2020 – now</span><p>Teach junior developers and run technical events.</p></div>
+      <div class="row"><h3>Saint Francis Hospice</h3><span class="when">2025 – now</span><p>Help run the charity shop.</p></div>
+      <div class="row"><h3>Indian Mathematical Society</h3><span class="when">2022</span><p>Taught supervised learning; coordinated events.</p></div>
+    </section>
+    <section class="tight">
+      <h2>Awards</h2>
+      <div class="row"><h3>Winner, ELAN Hackathon</h3><span class="when">OfS and IBM, UK</span></div>
+      <div class="row"><h3>Postgraduate Data Science Scholarship</h3><span class="when">OfS, UK</span></div>
+      <div class="row"><h3>MTTS Programme, Level 1</h3><span class="when">IIT Madras</span></div>
+    </section>
+  </div>
+</div>
+</body>
+</html>

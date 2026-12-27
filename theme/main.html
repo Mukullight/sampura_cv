@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- set title = config.site_name if page.is_homepage else page.title ~ ' · ' ~ config.site_name %}
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ config.site_description }}">
+  <meta name="theme-color" content="#F5F2EB">
+  <link rel="canonical" href="{{ page.canonical_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ config.site_description }}">
+  <meta property="og:url" content="{{ page.canonical_url }}">
+  <meta property="og:image" content="{{ config.site_url }}assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mukul Namagiri. I build judges for AI agents and measure where they fail.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="{{ 'assets/favicon.svg' | url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ 'assets/site.css' | url }}?v={{ build_date_utc.strftime('%Y%m%d%H%M%S') }}">
+</head>
+<body>
+<div class="wrap">
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Main">
+    {%- for item in nav if not item.is_homepage %}
+    <a href="{{ item.url | url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.title }}</a>
+    {%- endfor %}
+  </nav>
+
+  <header>
+    <a class="lockup" href="{{ nav.homepage.url | url }}">
+      <span class="mark" aria-hidden="true">MN</span>
+      {%- set tag = 'h1' if page.is_homepage else 'span' %}
+      <{{ tag }} class="name">Mukul Namagiri</{{ tag }}>
+    </a>
+    {#- Paths come from application/header_line.py: real results, not decoration. #}
+    <svg class="line" viewBox="0 0 1000 48" preserveAspectRatio="none" aria-hidden="true">
+      <path class="second" vector-effect="non-scaling-stroke" d="M0 45.0C19 44.7 37 44.4 56 44.2C74 44.0 93 43.9 111 43.7C130 43.4 148 42.9 167 42.8C185 42.6 204 42.7 222 42.5C241 42.4 259 39.4 278 39.1C296 38.8 315 38.9 333 38.6C352 38.4 370 37.4 389 36.7C407 36.0 426 35.1 444 34.6C463 34.1 481 33.9 500 33.4C519 33.0 537 32.3 556 31.8C574 31.2 593 30.9 611 30.2C630 29.4 648 27.6 667 26.6C685 25.5 704 24.8 722 23.8C741 22.8 759 21.8 778 20.6C796 19.4 815 16.8 833 16.4C852 15.9 870 15.6 889 15.6C907 15.6 926 15.6 944 15.6C963 15.6 981 15.6 1000 15.6"/>
+      <path vector-effect="non-scaling-stroke" d="M0 43.3C19 42.7 37 42.2 56 41.4C74 40.5 93 39.4 111 38.1C130 36.8 148 34.1 167 33.2C185 32.4 204 32.4 222 31.5C241 30.6 259 25.6 278 25.1C296 24.5 315 24.6 333 24.1C352 23.5 370 20.1 389 19.2C407 18.4 426 18.0 444 17.4C463 16.9 481 16.7 500 16.0C519 15.4 537 14.0 556 13.3C574 12.6 593 12.3 611 11.5C630 10.8 648 9.1 667 8.5C685 8.0 704 7.9 722 7.5C741 7.1 759 6.7 778 6.1C796 5.6 815 4.2 833 4.2C852 4.2 870 4.2 889 4.2C907 4.2 926 4.2 944 4.2C963 4.2 981 4.2 1000 4.2"/>
+    </svg>
+    {%- if page.is_homepage %}
+    <p class="line-note"><span class="key"></span>Vulnerable files my first-tier judges catch, and <span class="key blue"></span>fixed ones they still flag, as I let them get less strict. <a href="{{ 'work/#security-cascade' | url }}">Move the threshold yourself</a></p>
+    {%- endif %}
+  </header>
+
+  <main id="main">
+{{ page.content }}
+  </main>
+
+  <footer>
+    <div>© {{ build_date_utc.strftime('%Y') }} Mukul Namagiri<small>A personal application, not affiliated with Sampura Research.</small></div>
+    <ul>
+      <li><a href="{{ 'assets/Mukul_Namagiri_CV_Sampura.pdf' | url }}">CV</a></li>
+      <li><a href="{{ config.extra.github }}">GitHub</a></li>
+      <li><a href="{{ config.extra.linkedin }}">LinkedIn</a></li>
+      <li><a href="{{ config.extra.x }}">X</a></li>
+      <li><a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a></li>
+    </ul>
+  </footer>
+</div>
+<script src="{{ 'assets/site.js' | url }}?v={{ build_date_utc.strftime('%Y%m%d%H%M%S') }}" defer></script>
+</body>
+</html>

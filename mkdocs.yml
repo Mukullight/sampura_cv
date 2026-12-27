@@ -1,0 +1,25 @@
+site_name: Mukul Namagiri
+site_description: Mukul Namagiri builds judges for AI agents and measures where they fail. Application for Member of Technical Staff at Sampura Research.
+site_author: Mukul Namagiri
+site_url: https://mukullight.github.io/sampura_cv/
+
+# Custom theme after sampura.org: one template in ./theme, css and js in ./docs/assets.
+theme:
+  name: null
+  custom_dir: theme
+
+plugins: []
+hooks: [hooks.py]
+
+extra:
+  email: mukul.namagiri.pm@gmail.com
+  github: https://github.com/Mukullight
+  linkedin: https://www.linkedin.com/in/mukul-namagiri-434427190/
+  x: https://x.com/MNamagiri66052
+
+nav:
+  - Home: index.md
+  - Work: work.md
+  - Experience: experience.md
+  - Writing: writing.md
+  - Cover letter: letter.md

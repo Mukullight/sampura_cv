@@ -1,0 +1,17 @@
+<p>Dear Sampura team,</p>
+
+<p>I’m applying to be a Member of Technical Staff. This month I built four test beds for AI judges on free Kaggle GPUs, to find out where the judges fail. The failures I found are the ones your agenda is about, and I would like to work on them with you.</p>
+
+<p>The clearest one came from testing Apollo Research’s open-source monitor, with two open models standing in for its private grader. A small model scored each action first and passed anything suspicious to a larger one. Of the 34 severe actions that got through, 18 never reached the larger model, because the small one had scored them 3 out of 10 or less. Twelve got a 1 or a 2. It wasn’t unsure about those. It was confidently wrong, and a router that trusts a judge’s own confidence can’t fix that. The Alignment Judge Index says none of your first routing methods closes the gap to the perfect-routing ceiling. I’d like to find out how much of that gap looks like this.</p>
+
+<p>The second is about measurement. In another test, rules plus a judge stopped 78% of harmful actions, against 71% for the judge alone, both within a 1% false-alarm budget. It looks like a win until you score the harmless actions planted as controls. The combination flags 51% of them; the judge alone flags 24%. And when I trained a 0.5B model as a judge, it went from catching 9% of risky actions to 94%, and learned to stop 48% of harmless ones too, because my reward never charged for a false alarm.</p>
+
+<p>I should be direct about what’s missing. I have never run a rater study or a human data collection. Claude rated the severities in the Apollo test, and no person has checked them, which is the kind of label your human data work exists to improve. My runs are small, and in one of them the agent solved none of its tasks. All of that is written next to the results.</p>
+
+<p>I’m an AI engineer at Sobha Realty, where I build the dashboards and CRM tools a sales organisation runs on. Since 2024 I have also worked for Factity, a non-profit AI safety platform. I built its site and backend, and a tracker that compares models across 40 benchmarks. I studied maths and computer science, then took a master’s in AI in Birmingham.</p>
+
+<p>I came to AI safety through a simple question: would I let an AI operate on me? It might be more skilled than any surgeon, but I would have no way of knowing what it intended. Someone, or something, has to be able to judge that and be right. I don’t think people or models will manage it alone.</p>
+
+<p>I’m based in India and would relocate to London. I would need visa sponsorship.</p>
+
+<p class="sign">Warm regards,<br>Mukul Namagiri</p>
