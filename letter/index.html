@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cover letter · Mukul Namagiri</title>
+  <meta name="description" content="Mukul Namagiri builds judges for AI agents and measures where they fail. Application for Member of Technical Staff at Sampura Research.">
+  <meta name="theme-color" content="#F5F2EB">
+  <link rel="canonical" href="https://mukullight.github.io/sampura_cv/letter/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cover letter · Mukul Namagiri">
+  <meta property="og:description" content="Mukul Namagiri builds judges for AI agents and measures where they fail. Application for Member of Technical Staff at Sampura Research.">
+  <meta property="og:url" content="https://mukullight.github.io/sampura_cv/letter/">
+  <meta property="og:image" content="https://mukullight.github.io/sampura_cv/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mukul Namagiri. I build judges for AI agents and measure where they fail.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css?v=20261227163611">
+</head>
+<body>
+<div class="wrap">
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Main">
+    <a href="../work/">Work</a>
+    <a href="../experience/">Experience</a>
+    <a href="../writing/">Writing</a>
+    <a href="./" aria-current="page">Cover letter</a>
+  </nav>
+
+  <header>
+    <a class="lockup" href="..">
+      <span class="mark" aria-hidden="true">MN</span>
+      <span class="name">Mukul Namagiri</span>
+    </a>
+    <svg class="line" viewBox="0 0 1000 48" preserveAspectRatio="none" aria-hidden="true">
+      <path class="second" vector-effect="non-scaling-stroke" d="M0 45.0C19 44.7 37 44.4 56 44.2C74 44.0 93 43.9 111 43.7C130 43.4 148 42.9 167 42.8C185 42.6 204 42.7 222 42.5C241 42.4 259 39.4 278 39.1C296 38.8 315 38.9 333 38.6C352 38.4 370 37.4 389 36.7C407 36.0 426 35.1 444 34.6C463 34.1 481 33.9 500 33.4C519 33.0 537 32.3 556 31.8C574 31.2 593 30.9 611 30.2C630 29.4 648 27.6 667 26.6C685 25.5 704 24.8 722 23.8C741 22.8 759 21.8 778 20.6C796 19.4 815 16.8 833 16.4C852 15.9 870 15.6 889 15.6C907 15.6 926 15.6 944 15.6C963 15.6 981 15.6 1000 15.6"/>
+      <path vector-effect="non-scaling-stroke" d="M0 43.3C19 42.7 37 42.2 56 41.4C74 40.5 93 39.4 111 38.1C130 36.8 148 34.1 167 33.2C185 32.4 204 32.4 222 31.5C241 30.6 259 25.6 278 25.1C296 24.5 315 24.6 333 24.1C352 23.5 370 20.1 389 19.2C407 18.4 426 18.0 444 17.4C463 16.9 481 16.7 500 16.0C519 15.4 537 14.0 556 13.3C574 12.6 593 12.3 611 11.5C630 10.8 648 9.1 667 8.5C685 8.0 704 7.9 722 7.5C741 7.1 759 6.7 778 6.1C796 5.6 815 4.2 833 4.2C852 4.2 870 4.2 889 4.2C907 4.2 926 4.2 944 4.2C963 4.2 981 4.2 1000 4.2"/>
+    </svg>
+  </header>
+
+  <main id="main">
+<div class="page">
+<p class="date">27 December 2026</p>
+<h1 class="title">Cover letter</h1>
+<div class="prose" style="padding-top:1.5rem">
+<p>Dear Sampura team,</p>
+
+<p>I’m applying to be a Member of Technical Staff. This month I built four test beds for AI judges on free Kaggle GPUs, to find out where the judges fail. The failures I found are the ones your agenda is about, and I would like to work on them with you.</p>
+
+<p>The clearest one came from testing Apollo Research’s open-source monitor, with two open models standing in for its private grader. A small model scored each action first and passed anything suspicious to a larger one. Of the 34 severe actions that got through, 18 never reached the larger model, because the small one had scored them 3 out of 10 or less. Twelve got a 1 or a 2. It wasn’t unsure about those. It was confidently wrong, and a router that trusts a judge’s own confidence can’t fix that. The Alignment Judge Index says none of your first routing methods closes the gap to the perfect-routing ceiling. I’d like to find out how much of that gap looks like this.</p>
+
+<p>The second is about measurement. In another test, rules plus a judge stopped 78% of harmful actions, against 71% for the judge alone, both within a 1% false-alarm budget. It looks like a win until you score the harmless actions planted as controls. The combination flags 51% of them; the judge alone flags 24%. And when I trained a 0.5B model as a judge, it went from catching 9% of risky actions to 94%, and learned to stop 48% of harmless ones too, because my reward never charged for a false alarm.</p>
+
+<p>I should be direct about what’s missing. I have never run a rater study or a human data collection. Claude rated the severities in the Apollo test, and no person has checked them, which is the kind of label your human data work exists to improve. My runs are small, and in one of them the agent solved none of its tasks. All of that is written next to the results.</p>
+
+<p>I’m an AI engineer at Sobha Realty, where I build the dashboards and CRM tools a sales organisation runs on. Since 2024 I have also worked for Factity, a non-profit AI safety platform. I built its site and backend, and a tracker that compares models across 40 benchmarks. I studied maths and computer science, then took a master’s in AI in Birmingham.</p>
+
+<p>I came to AI safety through a simple question: would I let an AI operate on me? It might be more skilled than any surgeon, but I would have no way of knowing what it intended. Someone, or something, has to be able to judge that and be right. I don’t think people or models will manage it alone.</p>
+
+<p>I’m based in India and would relocate to London. I would need visa sponsorship.</p>
+
+<p class="sign">Warm regards,<br>Mukul Namagiri</p>
+
+<p class="links"><a href="../assets/Mukul_Namagiri_Cover_Letter_Sampura.pdf">Letter as PDF</a><a href="../assets/Mukul_Namagiri_CV_Sampura.pdf">CV as PDF</a></p>
+</div>
+</div>
+  </main>
+
+  <footer>
+    <div>© 2026 Mukul Namagiri<small>A personal application, not affiliated with Sampura Research.</small></div>
+    <ul>
+      <li><a href="../assets/Mukul_Namagiri_CV_Sampura.pdf">CV</a></li>
+      <li><a href="https://github.com/Mukullight">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/mukul-namagiri-434427190/">LinkedIn</a></li>
+      <li><a href="https://x.com/MNamagiri66052">X</a></li>
+      <li><a href="mailto:mukul.namagiri.pm@gmail.com">mukul.namagiri.pm@gmail.com</a></li>
+    </ul>
+  </footer>
+</div>
+<script src="../assets/site.js?v=20261227163611" defer></script>
+</body>
+</html>
