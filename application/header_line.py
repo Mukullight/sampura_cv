@@ -1,7 +1,8 @@
-"""Prints the two SVG paths drawn under the name in theme/main.html.
+"""Prints the two SVG paths drawn under each page title in theme/main.html.
 
 They are real data: tier 1 of Security cascade on its 1,314 test files, read
 right to left through the threshold table in docs/work.md (0.95 down to 0.05).
+The template uses the first path twice: as the line, and closed off as the ground below it.
 """
 import re
 from pathlib import Path

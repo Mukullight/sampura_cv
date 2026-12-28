@@ -1,12 +1,12 @@
 ---
 title: Writing
+lead: Essays, notes and a draft book on AI safety, most of them written for Factity.
 ---
-<div class="page">
-<h1 class="title">Writing</h1>
-<p class="lead">Essays, notes and a draft book on AI safety, most of them written for Factity.</p>
+<div class="page wrap">
 
 <section>
-<h2 class="label">Essays</h2>
+<h2>Essays</h2>
+<div class="body">
 <div class="list compact">
 <a class="post" href="https://factity.github.io/fairness/blogdragon"><h3>How to grow AI?</h3><span class="when">AI policy</span><p>Scaling policies — and how human progress with AI should actually happen.</p></a>
 <a class="post" href="https://factity.github.io/fairness/diplomacy"><h3>AI diplomacy</h3><span class="when">Futures</span><p>A futuristic take on economics: why the currency of the future may be model weights.</p></a>
@@ -22,18 +22,22 @@ title: Writing
 <a class="post" href="https://factity.github.io/fairness/humans"><h3>Only humans can do it</h3><span class="when">Short story</span><p>A funny little story about human misery and naivety.</p></a>
 <a class="post" href="https://factity.github.io/NOTES/blogforbloggers.html"><h3>Lessons from a loser</h3><span class="when">Notes</span><p>What I learned from a few months of blogging, in a world filling up with AI-generated content.</p></a>
 </div>
-</section>
-
-<section>
-<h2 class="label">Techniques</h2>
-<div class="list compact">
-<a class="post" href="https://factity.github.io/fairness/draftnormal"><h3>Constraining weight vectors</h3><span class="when">Robustness</span><p>Techniques that constrain weight vectors to tackle vanishing and exploding gradients and improve robustness to inputs.</p></a>
-<a class="post" href="https://factity.github.io/fairness/bloxt"><h3>How AI thinks, fast &amp; slow</h3><span class="when">Interpretability</span><p>Why we should look at model internals through chain of thought — and the concepts around it.</p></a>
 </div>
 </section>
 
 <section>
-<h2 class="label">Foundations</h2>
+<h2>Techniques</h2>
+<div class="body">
+<div class="list compact">
+<a class="post" href="https://factity.github.io/fairness/draftnormal"><h3>Constraining weight vectors</h3><span class="when">Robustness</span><p>Techniques that constrain weight vectors to tackle vanishing and exploding gradients and improve robustness to inputs.</p></a>
+<a class="post" href="https://factity.github.io/fairness/bloxt"><h3>How AI thinks, fast &amp; slow</h3><span class="when">Interpretability</span><p>Why we should look at model internals through chain of thought — and the concepts around it.</p></a>
+</div>
+</div>
+</section>
+
+<section>
+<h2>Foundations</h2>
+<div class="body">
 <div class="list compact">
 <a class="post" href="https://factity.github.io/safe-ai/interp_test"><h3>Inside the transformer</h3><span class="when">Deep dive</span><p>The internals of the transformer model, layer by layer.</p></a>
 <a class="post" href="https://factity.github.io/safe-ai/APPEN/ml.html"><h3>ML through statistical learning theory</h3><span class="when">Learning theory</span><p>Machine learning from a statistical-learning-theory perspective, with rigorous proofs, corollaries and definitions.</p></a>
@@ -42,10 +46,12 @@ title: Writing
 <a class="post" href="https://factity.github.io/safe-ai/APPEN/stats.html"><h3>Probability &amp; statistics</h3><span class="when">Mathematics</span><p>Probability and statistics foundations for ML practitioners.</p></a>
 <a class="post" href="https://factity.github.io/safe-ai/APPEN/REINFORCMENT.html"><h3>Reinforcement learning</h3><span class="when">Adaptation</span><p>Reinforcement learning adapted from another language into a new, more interactive format.</p></a>
 </div>
+</div>
 </section>
 
 <section>
-<h2 class="label">Still being written</h2>
+<h2>Still being written</h2>
+<div class="body">
 <div class="list compact">
 <a class="post" href="https://factity.github.io/safe-ai/"><h3>Building Safe Superintelligence</h3><span class="when">Book · Draft</span><p>My open draft of a book on AI risk, safety and governance, published with Factity. Eight chapters and thirteen appendices so far, and I’m still revising them.</p></a>
 <a class="post" href="https://factity.github.io/safe-ai/aiasathreat.html"><h3>AI as a threat</h3><span class="when">Chapter 1 · Rogue AI</span><p>The pure threat from AI as an entity in itself — rather than through human intervention.</p></a>
@@ -59,15 +65,18 @@ title: Writing
 <a class="post" href="https://factity.github.io/safe-ai/interp"><h3>Understanding the internals of AI models</h3><span class="when">Interpretability</span><p>A growing guide to interpretability and what happens inside models.</p></a>
 <a class="post" href="https://factity.github.io/nuclear/draft.html"><h3>Making the world a better place</h3><span class="when">AI governance</span><p>Notes on ideology, the Cold War and the founding of the IAEA, read as a case study for AI governance.</p></a>
 </div>
+</div>
 </section>
 
 <section id="books">
-<h2 class="label">Books I go back to</h2>
+<h2>Books I go back to</h2>
+<div class="body">
 <div class="shelf">
 <div><h3>Machine learning</h3><ul><li>Artificial Intelligence: A Modern Approach, Russell and Norvig</li><li>Understanding Machine Learning, Shalev-Shwartz and Ben-David</li><li>Mathematics for Machine Learning, Deisenroth, Faisal and Ong</li><li>Deep Learning, Goodfellow, Bengio and Courville</li><li>Deep Learning with Python, Chollet</li><li>Hands-On Explainable AI with Python, Rothman</li><li>Natural Language Processing with Python, Bird, Klein and Loper</li><li>Practical Deep Learning at Scale with MLflow, Liu</li></ul></div>
 <div><h3>Statistics and modelling</h3><ul><li>Statistical Models, Davison</li><li>Fundamentals of Mathematical Statistics, Gupta and Kapoor</li><li>Logistic Regression, Kleinbaum and Klein</li><li>An Introduction to Mathematical Modeling, Bender</li><li>Business Dynamics, Sterman</li><li>Operations Research, Taha</li><li>Fuzzy Sets and Fuzzy Logic, Klir and Yuan</li></ul></div>
 <div><h3>Mathematics</h3><ul><li>Linear Algebra, Hoffman and Kunze</li><li>Linear Algebra, Hefferon</li><li>Contemporary Abstract Algebra, Gallian</li><li>Introduction to Graph Theory, West</li><li>Three Views of Logic, Loveland, Hodel and Sterrett</li><li>Elementary Number Theory, Burton</li><li>Elements of Partial Differential Equations, Sneddon</li></ul></div>
 <div><h3>Systems</h3><ul><li>Database System Concepts, Silberschatz, Korth and Sudarshan</li><li>Fundamentals of Software Architecture, Richards and Ford</li><li>Graph Algorithms, Needham and Hodler</li><li>Hacking and Securing Docker Containers</li><li>Interactive Dashboards and Data Apps with Plotly and Dash, Dabbas</li><li>Automate the Boring Stuff with Python, Sweigart</li></ul></div>
+</div>
 </div>
 </section>
 </div>
