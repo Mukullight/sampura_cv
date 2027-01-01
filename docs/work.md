@@ -103,6 +103,7 @@ lead: Four projects on judging AI agents, all built this month on free Kaggle GP
 <h2>Research</h2>
 <div class="body">
 <div class="list compact">
+<a class="post" href="https://mukullight.github.io/random/gram_nuclear/blog/"><h3>Robots that forget nuclear physics</h3><span class="when">Unlearning</span><p>GRAM tested on nuclear-physics papers, with 77M-parameter models trained from scratch on free Databricks compute. Deleting the nuclear module cut nuclear knowledge from 47% of the baseline’s to 12%, close to the 4% of a model that never saw the data. A fine-tuning attack brought back more of it than it did for the filtered model.</p></a>
 <a class="post" href="https://github.com/Mukullight/open-source-hackathon-public-project"><h3>Does catching its own drift make a model safer when it edits itself?</h3><time datetime="2026-12-12">Dec 2026</time><p>A pilot built with ezeleis at the Brazil AI Alignment Hackathon. Our fine-tuned 3B model flagged inserted drift in 40 of 40 cases. The changes we saw further on also appeared in the control model, so we can’t say the skill transfers.</p></a>
 <a class="post" href="https://factity.github.io/endogenous-resist/final.html"><h3>Endogenous steering resistance</h3><span class="when">Interpretability</span><p>Steering a language model with unrelated activations, and correcting the generations that drift because of them.</p></a>
 <a class="post" href="https://factity.github.io/interpretability/final.html"><h3>GRAM: modular deployment</h3><span class="when">Replication</span><p>Results for the GRAM approach: one model that can forget on command.</p></a>
@@ -128,6 +129,9 @@ lead: Four projects on judging AI agents, all built this month on free Kaggle GP
 <h2>Other things I’ve built</h2>
 <div class="body">
 <div class="list compact">
+<a class="post" href="https://mukullight.github.io/llm-architecture-gallery/"><h3>LLM Architecture Gallery</h3><span class="when">Model architectures</span><p>All 152 architectures in Sebastian Raschka’s gallery, from GPT-2 XL in 2019 to December 2026, as a release calendar. Each model has a page with its diagram, key specs and the math of every layer.</p></a>
+<a class="post" href="https://mukullight.github.io/llm-architecture-gallery/imitation-game/"><h3>Can machines think?</h3><span class="when">3D animation</span><p>A short film about Alan Turing’s imitation game, just under four minutes, with sound. Rendered live in the browser, with quotations from Turing’s 1950 paper.</p></a>
+<a class="post" href="https://mukullight.github.io/random/less_wrong_analysis/"><h3>Less Wrong analysis</h3><span class="when">Animated essay</span><p>My notes on twelve Less Wrong posts about the orthogonality thesis, acted out by figures cut from Renaissance paintings.</p></a>
 <div class="post"><h3>AI benchmarks tracker</h3><span class="when">Factity</span><p>Compares models across 2,827 records, 40 benchmarks and 33 capabilities, using data from leading AI labs.</p></div>
 <div class="post"><h3>AI safety question bank</h3><span class="when">Factity</span><p>A game-like site where researchers answer AI safety questions, built to collect a dataset on oversight, control and risk.</p></div>
 <div class="post"><h3>RAG engine</h3><span class="when">Factity</span><p>Answers questions from private documents with a locally run model. OCR handles the scans.</p></div>
