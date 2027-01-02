@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/site.css?v=20270102100528">
+  <link rel="stylesheet" href="../assets/site.css?v=20270102103104">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -88,24 +88,33 @@
 <section class="section first">
 <div class="wrap letter">
 <article class="paper prose">
-<p class="date">India, 27 December 2026</p>
-<p>Dear Sampura team,</p>
+<p class="date">India, 2 January 2027</p>
+<p>Dear Sampura Research team,</p>
 
-<p>I’m applying to be a Member of Technical Staff. This month I built four test beds for AI judges on free Kaggle GPUs, to find out where the judges fail. The failures I found are the ones your agenda is about, and I would like to work on them with you.</p>
+<p>I am incredibly passionate about AI safety. I have spent my professional career in various aspects of developing AI technology, particularly focusing on X-risk. I am a deeply humanitarian person and a big believer in ending suffering for all species. I take responsibility and care deeply for human well-being. Over the past couple of years I have worked on almost all aspects of AI safety, like threat intelligence, proxy gaming, deception, evaluation, alignment, interpretability, robustness and red teaming.</p>
 
-<p>The clearest one came from testing Apollo Research’s open-source monitor, with two open models standing in for its private grader. A small model scored each action first and passed anything suspicious to a larger one. Of the 34 severe actions that got through, 18 never reached the larger model, because the small one had scored them 3 out of 10 or less. Twelve got a 1 or a 2. It wasn’t unsure about those. It was confidently wrong, and a router that trusts a judge’s own confidence can’t fix that. The Alignment Judge Index says none of your first routing methods closes the gap to the perfect-routing ceiling. I’d like to find out how much of that gap looks like this.</p>
+<p>I believe malicious or misaligned AI systems pose one of the most pressing existential risks of our time. In our lifetime, AI will shape nearly every facet of our lives, much like the steam engine, the internet or the semiconductor did. We are entering an era of “Software 2.0”, where agentic systems and model context protocols will become deeply integrated into critical infrastructure. Without the right safety infrastructure, this transition is not just risky, it could be catastrophic.</p>
 
-<p>The second is about measurement. In another test, rules plus a judge stopped 78% of harmful actions, against 71% for the judge alone, both within a 1% false-alarm budget. It looks like a win until you score the harmless actions planted as controls. The combination flags 51% of them; the judge alone flags 24%. And when I trained a 0.5B model as a judge, it went from catching 9% of risky actions to 94%, and learned to stop 48% of harmless ones too, because my reward never charged for a false alarm.</p>
+<p>What drives me most is the dangerous gap I see between the pace of safety research and the reality of how these systems are being deployed. Recent cyberattacks using AI agents have shown that our current frameworks for testing, evaluating and deploying models are, at best, suboptimal. In high-stakes fields like the biological sciences, treating models as black boxes and judging only the final output is simply not enough. A single mistake could have dire consequences. We need standardised interpretability, accountability and guardrails, not as an afterthought, but as a foundation.</p>
 
-<p>I should be direct about what’s missing. I have never run a rater study or a human data collection. Claude rated the severities in the Apollo test, and no person has checked them, which is the kind of label your human data work exists to improve. My runs are small, and in one of them the agent solved none of its tasks. All of that is written next to the results.</p>
+<p>I have asked myself quite a few times: would I let an AI perform a life-saving surgery on me? The more I think about it, the more concerned I get. I understand AI will be far better than a human being, but does it have the intention to save my life? What goes on inside its mind? Are we sure it has a good moral compass? In search of these answers I stumbled onto interpretability. I would much rather die in the hands of a surgeon with the right intent than a robot which doesn’t understand the weight of human life. There is a sense of security in knowing that what you create is actually good for future generations.</p>
 
-<p>I’m an AI engineer at Sobha Realty, where I build the dashboards and CRM tools a sales organisation runs on. Since 2024 I have also worked for Factity, a non-profit AI safety platform. I built its site and backend, and a tracker that compares models across 40 benchmarks. I studied maths and computer science, then took a master’s in AI in Birmingham.</p>
+<p>The three problems I feel are most important are:</p>
 
-<p>I came to AI safety through a simple question: would I let an AI operate on me? It might be more skilled than any surgeon, but I would have no way of knowing what it intended. Someone, or something, has to be able to judge that and be right. I don’t think people or models will manage it alone.</p>
+<ol class="problems">
+<li><strong>Chemical, biological, radiological and nuclear risks.</strong> The world has seen nuclear disasters, a pandemic like COVID, and terror attacks happening day in and day out. With AI, you can build bombs from the comfort of your home and accelerate research to make bioweapons. This is real. The world has seen it.</li>
+<!-- page -->
+<li><strong>Concentration of power.</strong> As an individual you have little power in making decisions about your own life in an increasingly globalised world. You consume what other people provide you, and your life is at the mercy of large corporations and state bodies. With AI this is taken to the absolute peak: mass surveillance, loss of individual liberty, loss of democratic values, and generations growing up consuming values from content generated by these machines.</li>
+<li><strong>The economic impacts of AI.</strong> Unemployment, wealth concentration, hyperinflation, the loss of free capital and the effects on small and medium businesses are very real, and much scarier with AI involved. I am very concerned about mass labour displacement, increasing wealth inequality and the loss of human morality.</li>
+</ol>
 
-<p>I’m based in India and would relocate to London. I would need visa sponsorship.</p>
+<p>With the limited resources I have, I have been trying to influence and engage the industry by sharing my work. My research, projects and writing are all on my portfolio.</p>
 
-<p class="sign">Warm regards,<br>Mukul Namagiri</p>
+<p>As for the kind of place I want to do this work in: I thrive in a flat hierarchy driven by a shared, mission-focused culture of urgency. I value an inclusive, welcoming environment where diverse ideas are nurtured through continuous questioning, and colleagues build lasting, supportive relationships. For me, a positive workspace means transparency, equality and constructive positive reinforcement, completely free from office politics, favouritism and microaggressions. I appreciate harmless humour that respects mental health and performance. Ultimately, I am looking for a collaborative team where values genuinely drive people and agendas align toward a combined goal, and toxic behaviours are never tolerated.</p>
+
+<p>It would truly be an honour to work with such a great team at Sampura Research. Working on the front lines of AI safety, I really believe I would be able to create real impact. I am a good communicator and a good programmer, I understand what it takes to bring change, and most importantly, I am deeply driven by the mission. I am happy to present my work and research findings, and to take part in deep discussions on threat intelligence, deception, proxy gaming, interpretability, evaluation, alignment and red teaming.</p>
+
+<p class="sign">Warm regards,<br><strong>Mukul Namagiri</strong></p>
 
 </article>
 <aside>
@@ -120,13 +129,11 @@
 <p class="cta"><a class="btn small" href="../assets/Mukul_Namagiri_Cover_Letter_Sampura.pdf">Letter as PDF</a><a class="btn ghost small" href="../assets/Mukul_Namagiri_CV_Sampura.pdf">CV as PDF</a></p>
 </div>
 <div class="panel">
-<h2>Mentioned in the letter</h2>
+<h2>My research, projects and writing</h2>
 <ul>
-<li><a href="../research/#watcher-test-bench">Testing Apollo’s monitor</a></li>
-<li><a href="../research/#side-task-arena">Rules plus a judge</a></li>
-<li><a href="../research/#monitor-lab">Training a 0.5B judge</a></li>
-<li><a href="../experience/#factity">Benchmarks tracker</a></li>
-<li><a href="https://sampura.org/leaderboard/">Alignment Judge Index</a></li>
+<li><a href="../research/">Research &amp; projects</a></li>
+<li><a href="../research/#side-task-arena">Test beds for AI judges</a></li>
+<li><a href="../writing/">Blog</a></li>
 </ul>
 </div>
 </aside>
@@ -135,7 +142,7 @@
 
 <section class="section tint">
 <div class="wrap">
-<div class="head"><h2>The three risks I worry about most</h2><p>Each one gets harder to manage if nobody can judge what a model is really doing, which is why I want to work on judges.</p></div>
+<div class="head"><h2>The three risks I worry about most</h2><p>Each one gets harder to manage if we can’t tell what a model is really doing, which is why I want to work on judges.</p></div>
 <div class="grid three risks">
 <figure><svg viewBox="0 0 400 280" role="img" aria-label="An atom, a flask and a radiation symbol">
   <circle cx="200" cy="140" r="120" fill="#C4872A" opacity=".08"/>
@@ -151,7 +158,7 @@
   <path d="M256 180 L332 180 L348 218 Q352 230 339 230 L249 230 Q236 230 240 218 Z" fill="#C4872A"/>
   <circle cx="282" cy="160" r="5" fill="none" stroke="#C4872A" stroke-width="2"/><circle cx="300" cy="142" r="3.5" fill="none" stroke="#C4872A" stroke-width="2"/><circle cx="292" cy="118" r="2.5" fill="#C4872A"/>
   <g transform="translate(352 52)"><circle r="17" fill="none" stroke="#C4872A" stroke-width="16" stroke-dasharray="17.8 17.8" transform="rotate(-90)"/><circle r="5" fill="#C4872A"/></g>
-</svg><figcaption><h3>Chemical, biological, radiological and nuclear</h3><p>Bioweapons, home-built bombs, pandemics</p></figcaption></figure>
+</svg><figcaption><h3>Chemical, biological, radiological &amp; nuclear</h3><p>Bioweapons, home-built bombs, pandemics</p></figcaption></figure>
 <figure><svg viewBox="0 0 400 280" role="img" aria-label="A large eye watching over a crowd of small figures">
   <circle cx="200" cy="80" r="74" fill="#C4872A" opacity=".08"/>
   <g stroke="#C4872A" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="4 5"><line x1="200" y1="84" x2="50" y2="160"/><line x1="200" y1="84" x2="110" y2="160"/><line x1="200" y1="84" x2="170" y2="160"/><line x1="200" y1="84" x2="230" y2="160"/><line x1="200" y1="84" x2="290" y2="160"/><line x1="200" y1="84" x2="350" y2="160"/></g>
@@ -228,6 +235,6 @@
     </div>
   </div>
 </footer>
-<script src="../assets/site.js?v=20270102100528" defer></script>
+<script src="../assets/site.js?v=20270102103104" defer></script>
 </body>
 </html>
