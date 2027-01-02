@@ -22,9 +22,9 @@ lead: For the Member of Technical Staff role at Sampura Research, London.
 <div class="panel">
 <h2>Mentioned in the letter</h2>
 <ul>
-<li><a href="../work/#watcher-test-bench">Testing Apollo’s monitor</a></li>
-<li><a href="../work/#side-task-arena">Rules plus a judge</a></li>
-<li><a href="../work/#monitor-lab">Training a 0.5B judge</a></li>
+<li><a href="../research/#watcher-test-bench">Testing Apollo’s monitor</a></li>
+<li><a href="../research/#side-task-arena">Rules plus a judge</a></li>
+<li><a href="../research/#monitor-lab">Training a 0.5B judge</a></li>
 <li><a href="../experience/#factity">Benchmarks tracker</a></li>
 <li><a href="https://sampura.org/leaderboard/">Alignment Judge Index</a></li>
 </ul>

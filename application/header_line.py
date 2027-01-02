@@ -1,13 +1,13 @@
 """Prints the two SVG paths drawn under each page title in theme/main.html.
 
 They are real data: tier 1 of Security cascade on its 1,314 test files, read
-right to left through the threshold table in docs/work.md (0.95 down to 0.05).
+right to left through the threshold table in docs/research.md (0.95 down to 0.05).
 The template uses the first path twice: as the line, and closed off as the ground below it.
 """
 import re
 from pathlib import Path
 
-TABLE = (Path(__file__).resolve().parent.parent / 'docs/work.md').read_text()
+TABLE = (Path(__file__).resolve().parent.parent / 'docs/research.md').read_text()
 ROWS = re.findall(r'<tr><td>(0\.\d\d)</td><td>([\d.]+)</td><td>([\d.]+)</td>', TABLE)
 W, H, PAD, TOP = 1000, 48, 3, 75
 

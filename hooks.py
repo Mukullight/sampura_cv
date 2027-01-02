@@ -1,7 +1,7 @@
 """Fills two placeholders at build time, so nothing on the site is written twice.
 
 <!-- letter -->      the cover letter; the PDF is built from the same file
-<!-- thresholds -->  the threshold table in docs/work.md, as JSON, for the dots on the home page
+<!-- thresholds -->  the threshold table in docs/research.md, as JSON, for the dots on the home page
 """
 import json
 import re
@@ -11,15 +11,15 @@ from mkdocs.exceptions import PluginError
 
 ROOT = Path(__file__).parent
 LETTER = ROOT / 'application/letter_body.html'
-WORK = ROOT / 'docs/work.md'
+PAGE = ROOT / 'docs/research.md'
 ROW = re.compile(r'<tr><td>(0\.\d\d)</td><td>([\d.]+)</td><td>([\d.]+)</td><td>([\d.]+)</td></tr>')
 FILES = 657  # vulnerable test files, and the same number of fixed ones
 
 
 def thresholds():
-    rows = [[float(v) for v in row] for row in ROW.findall(WORK.read_text())]
+    rows = [[float(v) for v in row] for row in ROW.findall(PAGE.read_text())]
     if len(rows) != 19:
-        raise PluginError(f'Expected 19 thresholds in {WORK.name}, found {len(rows)}.')
+        raise PluginError(f'Expected 19 thresholds in {PAGE.name}, found {len(rows)}.')
     # Each dot stands for one file, so every percentage has to be a whole number of files.
     for level, *shares in rows:
         for share in shares[:2]:

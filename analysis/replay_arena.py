@@ -1,4 +1,4 @@
-"""Recomputes the Side-task arena numbers on the Work page from the published run.
+"""Recomputes the Side-task arena numbers on the Research & projects page from the published run.
 
     python3 analysis/replay_arena.py
 
