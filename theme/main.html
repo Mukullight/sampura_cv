@@ -26,16 +26,53 @@
 <body{% if page.is_homepage %} class="home"{% endif %}>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="bar">
+{%- if page.url != 'letter/' %}
+<a class="announce" href="{{ 'letter/' | url }}">Applying to Sampura Research: {{ config.extra.role }}, {{ config.extra.office }} <b>Read the cover letter →</b></a>
+{%- endif %}
+<header class="bar" id="top">
   <div class="wrap">
     <a class="lockup" href="{{ nav.homepage.url | url }}" aria-label="Mukul Namagiri, home">
       <span class="mark" aria-hidden="true">MN</span><span class="name">Mukul Namagiri</span>
     </a>
-    <nav aria-label="Main">
+    <nav class="menu" aria-label="Main">
       {%- for item in nav if not item.is_homepage %}
+      {%- if item.children %}
+      <div class="group{% if item.active %} here{% endif %}">
+        <button type="button" aria-expanded="false">{{ item.title }}</button>
+        <div class="drop">
+          {%- for child in item.children %}
+          <a href="{{ child.url | url }}"{% if child.active %} aria-current="page"{% endif %}>{{ child.title }}</a>
+          {%- endfor %}
+        </div>
+      </div>
+      {%- else %}
       <a href="{{ item.url | url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.title }}</a>
+      {%- endif %}
       {%- endfor %}
     </nav>
+    <div class="bar-end">
+      <a class="btn ghost small" href="{{ config.extra.github }}">GitHub</a>
+      <a class="btn small" href="{{ 'assets/Mukul_Namagiri_CV_Sampura.pdf' | url }}">CV</a>
+    </div>
+    <details class="sheet">
+      <summary>Menu</summary>
+      <nav class="wrap" aria-label="Main">
+        <a href="{{ nav.homepage.url | url }}"{% if page.is_homepage %} aria-current="page"{% endif %}>Home</a>
+        {%- for item in nav if not item.is_homepage %}
+        {%- if item.children %}
+        <p>{{ item.title }}</p>
+        {%- for child in item.children %}
+        <a href="{{ child.url | url }}"{% if child.active %} aria-current="page"{% endif %}>{{ child.title }}</a>
+        {%- endfor %}
+        {%- endif %}
+        {%- endfor %}
+        <p>More</p>
+        {%- for item in nav if not item.is_homepage and not item.children %}
+        <a href="{{ item.url | url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.title }}</a>
+        {%- endfor %}
+        <a href="{{ config.extra.github }}">GitHub</a>
+      </nav>
+    </details>
   </div>
 </header>
 
@@ -43,7 +80,8 @@
 {%- if not page.is_homepage %}
 <div class="band">
   <div class="wrap">
-    <h1>{{ page.title }}</h1>
+    <p class="crumbs"><a href="{{ nav.homepage.url | url }}">Home</a>{% if page.parent %} / {{ page.parent.title }}{% endif %}</p>
+    <h1>{{ page.meta.heading or page.title }}</h1>
     {%- if page.meta.lead %}
     <p class="lead">{{ page.meta.lead }}</p>
     {%- endif %}
@@ -66,25 +104,48 @@
   </svg>
   <div class="sand">
     <div class="wrap">
-      {%- if page.url != 'letter/' %}
-      <div class="applying">
-        <h2>I’m applying</h2>
-        <p>Member of Technical Staff, London. I’d like to help build judges good enough to rely on.</p>
+      <div class="talk">
+        <div>
+          <h2>Let’s talk</h2>
+          <p>I’d be glad to walk through any of this work, or to try breaking one of your judges as a trial task.</p>
+        </div>
         <p class="cta">
-          <a class="btn" href="{{ 'letter/' | url }}">Read the cover letter</a>
-          <a class="btn ghost" href="{{ 'assets/Mukul_Namagiri_CV_Sampura.pdf' | url }}">Open the CV</a>
+          <a class="btn" href="{{ 'assets/Mukul_Namagiri_CV_Sampura.pdf' | url }}">Open the CV</a>
+          <a class="btn ghost" href="{{ 'assets/Mukul_Namagiri_Cover_Letter_Sampura.pdf' | url }}">Cover letter (PDF)</a>
+          <a class="btn ghost" href="mailto:{{ config.extra.email }}">Email</a>
+          <a class="btn ghost" href="{{ config.extra.linkedin }}">LinkedIn</a>
+          <a class="btn ghost" href="{{ config.extra.github }}">GitHub</a>
+          <a class="btn ghost" href="{{ config.extra.x }}">X</a>
         </p>
       </div>
-      {%- endif %}
+      <div class="cols">
+        <p class="sign-off"><span class="mark" aria-hidden="true">MN</span><span>Mukul Namagiri<small>AI engineer</small></span></p>
+        {%- for item in nav if item.children %}
+        <div>
+          <h3>{{ item.title }}</h3>
+          <ul>
+            {%- for child in item.children %}
+            <li><a href="{{ child.url | url }}">{{ child.title }}</a></li>
+            {%- endfor %}
+            {%- if item.title == 'Work' %}
+            {%- for page_ in nav if not page_.children and not page_.is_homepage %}
+            <li><a href="{{ page_.url | url }}">{{ page_.title }}</a></li>
+            {%- endfor %}
+            {%- endif %}
+          </ul>
+        </div>
+        {%- endfor %}
+        <div>
+          <h3>Contact</h3>
+          <ul>
+            <li><a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a></li>
+            <li>India, and would relocate to London</li>
+          </ul>
+        </div>
+      </div>
       <div class="end">
-        <div>© {{ build_date_utc.strftime('%Y') }} Mukul Namagiri<small>A personal application, not affiliated with Sampura Research.</small></div>
-        <ul>
-          <li><a href="{{ 'assets/Mukul_Namagiri_CV_Sampura.pdf' | url }}">CV</a></li>
-          <li><a href="{{ config.extra.github }}">GitHub</a></li>
-          <li><a href="{{ config.extra.linkedin }}">LinkedIn</a></li>
-          <li><a href="{{ config.extra.x }}">X</a></li>
-          <li><a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a></li>
-        </ul>
+        <p>© {{ build_date_utc.strftime('%Y') }} Mukul Namagiri. A personal application, not affiliated with Sampura Research.</p>
+        <a href="#top">Back to top ↑</a>
       </div>
     </div>
   </div>

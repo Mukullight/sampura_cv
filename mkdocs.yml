@@ -16,10 +16,18 @@ extra:
   github: https://github.com/Mukullight
   linkedin: https://www.linkedin.com/in/mukul-namagiri-434427190/
   x: https://x.com/MNamagiri66052
+  role: Member of Technical Staff
+  office: London
 
 nav:
   - Home: index.md
-  - Work: work.md
-  - Experience: experience.md
-  - Writing: writing.md
-  - Cover letter: letter.md
+  - About:
+      - Cover letter: letter.md
+      - Experience: experience.md
+      - Technical skills: skills.md
+      - Education: education.md
+  - Work:
+      - Research & projects: research.md
+      - Bookshelf: books.md
+  - Blog: writing.md
+  - Representative projects: work.md
