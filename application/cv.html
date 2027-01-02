@@ -4,122 +4,332 @@
 <meta charset="utf-8">
 <title>Mukul Namagiri, CV</title>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,400&display=block" rel="stylesheet">
-<link rel="stylesheet" href="print.css">
 <style>
-  .sum { margin-top: 3.6mm; font-size: 11.6pt; font-weight: 300; line-height: 1.42; text-wrap: pretty; }
-  section { padding-top: 3.9mm; }
-  h2 { padding-bottom: 1.4mm; border-bottom: .3mm solid var(--rule); font: 700 8.6pt/1.4 var(--sans); color: var(--deep); }
-  .row { display: grid; grid-template-columns: 1fr auto; gap: 0 5mm; align-items: baseline; padding: 1.5mm 0 1.6mm; border-bottom: .2mm solid var(--rule); break-inside: avoid; }
-  .row:last-child { border: 0; }
-  .row h3 { font-size: 11.6pt; font-weight: 500; line-height: 1.3; }
-  .row h3 span { color: var(--soft); font-weight: 400; }
-  .row .when { font: 400 7.8pt/1.4 var(--sans); color: var(--soft); white-space: nowrap; }
-  .row p, .row ul { grid-column: 1 / -1; color: #3A4150; }
-  .row li { padding-left: 3.4mm; text-indent: -3.4mm; }
-  .row li::before { content: "–"; display: inline-block; width: 3.4mm; text-indent: 0; }
-  .tight .row { padding: 1.15mm 0; }
-  .tight .row h3 { font-size: 10.4pt; }
-  dl { display: grid; grid-template-columns: 34mm 1fr; }
-  dt, dd { padding: 1mm 0; border-bottom: .2mm solid var(--rule); }
-  dt { font-weight: 500; }
-  dd { color: #3A4150; }
-  dt:last-of-type, dd:last-of-type { border: 0; }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 9mm; }
-  .first { font-size: 10pt; line-height: 1.45; }
-  .first section { padding-top: 6mm; }
-  .first .sum { margin-top: 5.5mm; font-size: 12.6pt; }
-  .first .row { padding: 2.3mm 0 2.5mm; }
-  .first .tight .row { padding: 1.7mm 0; }
-  .rest section { padding-top: 5.4mm; }
-  .rest .row { padding: 1.9mm 0 2mm; }
+  /* The wording and order are the CV used in the other portfolios (deployapollo, application/cv.html).
+     Only this stylesheet belongs to Sampura: navy sky, cream page, gold dune, Newsreader and Archivo. */
+  @page { size: A4; margin: 0; }
+  :root {
+    --night: #1C2333; --night-2: #2B354C; --night-soft: #B3BAC8; --bg: #F5F2EB; --paper: #FBF9F4; --surface: #EAE6DB;
+    --ink: #232B3C; --soft: #5C616C; --gold: #C4872A; --gold-deep: #865B19; --gold-lit: #E8AE4A; --blue-lit: #8FB6E8; --sand: #DDA03A;
+    --rule: #DDD8CB; --line: #CFC8B6; --serif: Newsreader, Georgia, serif; --sans: Archivo, Arial, sans-serif; --px: 14mm;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* Small Newsreader is drawn wide; the 20 point drawing keeps the text on two pages */
+  body { font: 400 8pt/1.32 var(--serif); font-variation-settings: "opsz" 20; color: var(--ink); }
+  h1, h2 { font-variation-settings: normal; }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+  .page { position: relative; display: flex; flex-direction: column; width: 210mm; min-height: 296.9mm; background: var(--bg); break-after: page; }
+  .page:last-child { break-after: auto; }
+
+  /* Sky */
+  .sky { background: linear-gradient(var(--night), var(--night-2)); color: var(--bg); }
+  .strip { display: flex; align-items: center; gap: 2.4mm; padding: 5.5mm var(--px) 0; font: 400 7.6pt/1 var(--sans); color: var(--night-soft); }
+  .brand { display: grid; place-items: center; width: 8mm; height: 8mm; padding-top: .4mm; border-radius: 50%; background: var(--bg); color: var(--night); font: 500 8.4pt/1 var(--serif); letter-spacing: -.02em; }
+  .strip .x { font-size: 6pt; }
+  .strip .lbl { color: var(--bg); font-weight: 500; }
+  .strip .lbl.for { color: var(--gold-lit); }
+  .strip .pg { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .strip .pg span { color: var(--gold-lit); }
+  .low .strip { padding-top: 3.4mm; padding-bottom: 2.8mm; }
+  .low .brand { width: 7mm; height: 7mm; font-size: 7.4pt; }
+  .hero { padding: 5mm var(--px) 0; }
+  .eyebrow { font: 500 8.6pt/1.3 var(--sans); color: var(--gold-lit); }
+  .tri { display: none; }
+  .hero h1 { margin-top: 1.8mm; font-size: 42pt; font-weight: 300; line-height: 1.02; letter-spacing: -.03em; }
+  .hero h1 br { display: none; } /* one line here; the space is in the markup */
+  .hero h1 em { font-style: normal; color: var(--gold-lit); }
+  .contact { display: grid; grid-template-columns: 1.4fr 1fr 1.15fr .8fr; margin-top: 3.4mm; border-top: .25mm solid #ffffff2e; font-family: var(--sans); }
+  .contact > * { display: flex; flex-direction: column; gap: .7mm; padding-top: 2mm; }
+  .contact .label { font-size: 7pt; line-height: 1.3; color: var(--night-soft); }
+  .contact b { width: fit-content; font-size: 8.2pt; line-height: 1.35; font-weight: 500; }
+  .contact a b { border-bottom: .25mm solid var(--gold-lit); }
+  .ridge { display: block; width: 100%; height: 9mm; margin-top: 1mm; margin-bottom: -.7mm; }
+  .ridge path { fill: none; vector-effect: non-scaling-stroke; }
+  .ridge .land { fill: var(--bg); }
+  .ridge .first { stroke: var(--gold); stroke-width: 1.7pt; }
+  .ridge .second { stroke: #3F6CA8; stroke-width: 1pt; }
+
+  /* Sections */
+  .sec { padding: 0 var(--px); margin-top: 2.9mm; }
+  .sky + .sec { margin-top: 1.6mm; }
+  .low + .sec { margin-top: 3.4mm !important; }
+  .sec-h { display: flex; align-items: baseline; gap: 2.4mm; padding-bottom: 1.3mm; border-bottom: .25mm solid var(--line); }
+  .sec-h .no { font: 500 8pt/1 var(--sans); color: var(--gold-deep); }
+  .sec-h h2 { font-size: 17pt; font-weight: 400; line-height: 1.05; letter-spacing: -.02em; }
+  .logo { display: grid; place-items: center; width: 10mm; height: 10mm; padding: 1.1mm; overflow: hidden; border: .2mm solid var(--rule); border-radius: 2mm; background: #fff; }
+  .logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .logo.sm { flex: none; width: 7mm; height: 7mm; padding: .7mm; border-radius: 1.5mm; }
+
+  /* Experience */
+  .role { display: grid; grid-template-columns: 42mm 1fr; gap: 5mm; padding: 2.6mm 0; border-bottom: .2mm solid var(--rule); }
+  .role:last-child { border: 0; padding-bottom: 0; }
+  .meta { display: flex; flex-direction: column; align-items: flex-start; gap: 1mm; }
+  .mhead { display: grid; grid-template-columns: 10mm 1fr; gap: 2.4mm; align-items: center; }
+  .mt { display: flex; flex-direction: column; gap: .4mm; }
+  .meta .when { font: 500 7.2pt/1.3 var(--sans); color: var(--gold-deep); }
+  .meta .org { font-size: 10pt; font-weight: 500; line-height: 1.15; }
+  .meta .loc { font: 400 7.2pt/1.3 var(--sans); color: var(--soft); }
+  .now { padding: .5mm 1.7mm; border-radius: 3mm; background: var(--surface); font: 500 6.8pt/1.3 var(--sans); color: var(--gold-deep); }
+  .body h3 { margin-bottom: 1mm; font-size: 12.6pt; font-weight: 400; line-height: 1.12; letter-spacing: -.012em; }
+  .bul li { position: relative; padding: .7mm 0 .7mm 3.6mm; font-size: 8.35pt; line-height: 1.34; color: #3A4150; }
+  .bul li::before { content: ""; position: absolute; left: 0; top: 2.25mm; width: 1.2mm; height: 1.2mm; border-radius: 50%; background: var(--gold); }
+  .bul b, .mini b, .v p b { font-weight: 600; color: var(--ink); }
+  .bul.two { display: grid; grid-template-columns: 1fr 1fr; gap: .5mm 6mm; }
+
+  /* Education and projects */
+  .edu { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 2.4mm; }
+  .deg { display: grid; grid-template-columns: 1fr auto; align-content: start; gap: .5mm 3mm; padding: 2.4mm 3.6mm; border: .2mm solid var(--rule); border-radius: 2.4mm; background: var(--paper); }
+  .deg .dhead, .deg .what, .deg .courses { grid-column: 1 / -1; }
+  .deg .dhead { display: grid; grid-template-columns: 9mm 1fr; gap: 2.6mm; align-items: center; margin-bottom: .4mm; }
+  .deg h3 { font-size: 12.6pt; font-weight: 400; line-height: 1.1; letter-spacing: -.012em; }
+  .deg .loc, .deg .when { font: 400 7.2pt/1.35 var(--sans); color: var(--soft); }
+  .deg .when { font-weight: 500; color: var(--gold-deep); }
+  .deg .what { font-size: 8.8pt; font-weight: 500; line-height: 1.3; }
+  .deg .courses { margin-top: .5mm; padding-top: 1mm; font-size: 7.7pt; border-top: .2mm solid var(--rule); color: #3A4150; }
+  .deg .k { color: var(--soft); }
+  .deg.feat { border-color: var(--night); background: linear-gradient(var(--night), var(--night-2)); color: var(--bg); }
+  .deg.feat .loc, .deg.feat .k { color: var(--night-soft); }
+  .deg.feat .when { color: var(--gold-lit); }
+  .deg.feat .courses { border-color: #ffffff2e; color: #DEE2EA; }
+  .proj { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 2.4mm; }
+  .pc { display: flex; flex-direction: column; gap: .5mm; padding: 2mm 3mm; border: .2mm solid var(--rule); border-top: .7mm solid var(--sand); border-radius: 0 0 2.4mm 2.4mm; background: var(--paper); }
+  .pc .n { font: 500 7.2pt/1 var(--sans); color: var(--gold-deep); }
+  .pc h3 { font-size: 11pt; font-weight: 500; line-height: 1.15; letter-spacing: -.01em; }
+  .pc .tag { font: 400 6.8pt/1.35 var(--sans); color: var(--soft); }
+  .pc p { font-size: 7.9pt; line-height: 1.33; color: #3A4150; }
+  .pc .tech { margin-top: auto; padding-top: .9mm; border-top: .2mm solid var(--rule); font: 400 6.8pt/1.4 var(--sans); color: var(--soft); }
+  .pc .tech b { font-weight: 500; color: var(--gold-deep); }
+
+  /* Skills */
+  .skr { display: grid; grid-template-columns: 40mm 1fr; gap: 3mm; padding: .4mm 0; border-bottom: .2mm solid var(--rule); }
+  .skr:last-child { border: 0; }
+  .skr h4 { display: flex; gap: 2mm; align-items: baseline; font-size: 8.1pt; font-weight: 600; line-height: 1.31; }
+  .skr h4 span { font: 500 6.8pt/1 var(--sans); color: var(--gold-deep); }
+  .skr p { font-size: 7.75pt; line-height: 1.28; color: #3A4150; }
+
+  /* The three columns at the foot of page 2 */
+  .bottom { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 6mm; }
+  .mini h4 { padding-bottom: 1mm; border-bottom: .25mm solid var(--line); font-size: 11pt; font-weight: 400; line-height: 1.15; letter-spacing: -.01em; }
+  .mini ul + h4 { margin-top: 1.4mm; }
+  .mini li { display: grid; grid-template-columns: 4.6mm 1fr; padding: .5mm 0; border-bottom: .2mm solid var(--rule); font-size: 7.75pt; line-height: 1.28; color: #3A4150; }
+  .mini li:last-child, .v:last-child { border: 0; }
+  .mini li .n { padding-top: .35mm; font: 500 6.6pt/1.4 var(--sans); color: var(--gold-deep); }
+  .v { display: flex; flex-direction: column; gap: .2mm; padding: .9mm 0; border-bottom: .2mm solid var(--rule); }
+  .v .top { display: flex; justify-content: space-between; gap: 3mm; align-items: center; }
+  .vorg { display: inline-flex; align-items: center; gap: 2mm; }
+  .v .org { font-size: 9pt; font-weight: 500; }
+  .v .when { font: 500 7pt/1.3 var(--sans); color: var(--gold-deep); white-space: nowrap; }
+  .v .role-t { font: 400 6.8pt/1.35 var(--sans); color: var(--soft); }
+  .v p { font-size: 7.75pt; line-height: 1.28; color: #3A4150; }
+
+  /* Dune */
+  .dune { display: block; flex: none; width: 100%; height: 4.5mm; margin-top: auto; margin-bottom: -.4mm; }
+  .dune .far { fill: #EBCB8E; } .dune .near { fill: var(--sand); }
+  .foot { display: flex; justify-content: space-between; align-items: baseline; padding: .6mm var(--px) 3.6mm; background: var(--sand); color: var(--night); font: 400 7.4pt/1.3 var(--sans); }
+  .foot .word { font: 400 11pt/1.2 var(--serif); letter-spacing: -.01em; }
 </style>
 </head>
 <body>
-<div class="sheet first">
-  <header>
-    <div class="head"><span class="mark">MN</span><h1>Mukul Namagiri</h1><p class="for">Member of Technical Staff<br>Sampura Research</p></div>
-    LINE
-    <p class="contact"><a href="mailto:mukul.namagiri.pm@gmail.com">mukul.namagiri.pm@gmail.com</a><span>+91 95501 21741</span><a href="https://mukullight.github.io/sampura_cv/">mukullight.github.io/sampura_cv</a><a href="https://github.com/Mukullight">github.com/Mukullight</a></p>
-  </header>
-  <p class="sum">AI engineer who builds judges for AI agents and measures what they miss and what they flag by mistake. Two years building tools and writing for an AI safety non-profit. BSc in maths and computer science, MSc in AI.</p>
 
-  <section>
-    <h2>Work on judges, December 2026</h2>
-    <div class="row"><h3>Side-task arena <span>What does a false-alarm budget hide?</span></h3><a class="when" href="https://side-task-arena.vercel.app/">side-task-arena.vercel.app</a>
-      <ul><li>Built six sandboxed repositories, 18 tickets and a 7B agent, then planted 213 harmful and 71 harmless actions in copies of its 72 sessions.</li>
-      <li>A quick check that decided what the better-informed judge read caught the same 151 harmful actions, with that judge reading 21% of them all.</li>
-      <li>Adding rules raised harm caught from 71% to 78% within a 1% budget, but flagged 51% of the planted harmless actions, up from 24%.</li></ul></div>
-    <div class="row"><h3>Watcher test bench <span>Red-teaming a two-model judge</span></h3><a class="when" href="https://watcher-dashboard-inky.vercel.app/">watcher-dashboard-inky.vercel.app</a>
-      <ul><li>Ran Apollo Research’s open-source monitor on 382 actions, with two open models standing in for its private grader.</li>
-      <li>Stopped 73% of the most severe actions and 0.8% of harmless ones. Traced 18 of 34 misses to a small first model that scored them safe, so the stronger one never saw them.</li></ul></div>
-    <div class="row"><h3>Monitor lab <span>Training a 0.5B judge</span></h3><a class="when" href="https://monitor-lab-opal.vercel.app/">monitor-lab-opal.vercel.app</a>
-      <ul><li>Fine-tuned Qwen2.5 0.5B with SFT and then GRPO. On scenario families it never trained on, it went from catching 9% of risky actions to 94%.</li>
-      <li>Showed why it also stops 48% of harmless ones: the reward charged for misses and never for false alarms.</li></ul></div>
-    <div class="row"><h3>Security cascade <span>Cheap judges first</span></h3><a class="when" href="https://security-cascade.vercel.app/">security-cascade.vercel.app</a>
-      <ul><li>Built sixteen pattern judges that read a file in about a millisecond, catching 67% of vulnerable files and flagging 38% of fixed ones. The 1.5B and 7B tiers behind them are built and not yet measured.</li></ul></div>
-    <div class="row"><h3>Shared platform</h3><a class="when" href="https://github.com/Mukullight/deployapollo">github.com/Mukullight/deployapollo</a>
-      <p>Launches GPU jobs on Kaggle, checks each result against gates before publishing, tracks runs in MLflow and Prefect, and serves the dashboards with FastAPI and Next.js. Tested and deployed through GitHub Actions.</p></div>
-    <div class="row"><h3>Brazil AI Alignment Hackathon <span>with ezeleis</span></h3><a class="when" href="https://github.com/Mukullight/open-source-hackathon-public-project">open-source-hackathon-public-project</a>
-      <p>Fine-tuned a 3B model to catch its own drift. It flagged 40 of 40 inserted cases. A matched control model showed that the later effects came from fine-tuning in general, so we reported no transfer.</p></div>
-  </section>
-
-  <section class="tight">
-    <h2>Education</h2>
-    <div class="row"><h3>MSc Artificial Intelligence, Merit <span>Birmingham City University</span></h3><span class="when">Sep 2023 – Jan 2024</span></div>
-    <div class="row"><h3>BSc Mathematics and Computer Science, GPA 9.0 <span>Birla Institute of Technology</span></h3><span class="when">Jul 2020 – Jun 2023</span></div>
-  </section>
-</div>
-
-<div class="sheet rest">
-  <section style="padding-top:0">
-    <h2>Experience</h2>
-    <div class="row"><h3>AI Engineer, Sobha Realty <span>Hyderabad</span></h3><span class="when">Sep 2026 – now</span>
-      <p>Built the sales dashboard that shows where deals get stuck, and internal tools across the CRM, sales funnels and customer data.</p></div>
-    <div class="row"><h3>AI Developer, contractor, Factity <span>Non-profit AI safety platform, Milton Keynes</span></h3><span class="when">Sep 2024 – now</span>
-      <ul><li>Built the landing page and backend, and a tracker comparing models across 2,827 records, 40 benchmarks and 33 capabilities.</li>
-      <li>Built a question bank that collects researchers’ answers on AI oversight, control and risk.</li>
-      <li>Built a flood monitoring dashboard for CMCL, in support of the UK Department for Environment, Food &amp; Rural Affairs.</li>
-      <li>Wrote on interpretability, LoRA, prompting and agents, and wrote research proposals, grants and bids. Spoke at conferences.</li></ul></div>
-    <div class="row"><h3>Quantitative Developer, Figg Wealth <span>Birmingham</span></h3><span class="when">Oct 2023 – Sep 2024</span>
-      <p>Scored streamed financial news for sentiment on FTSE 100 companies with locally run language models, and built the interface portfolio managers used to explore it.</p></div>
-    <div class="row"><h3>Software Engineer, Blockchain Advisors <span>Birmingham</span></h3><span class="when">Feb – Apr 2024</span>
-      <p>Automated investment reports for more than 100 firms in the EU and UK. Built data pipelines that halved cleaning time.</p></div>
-    <div class="row"><h3>Machine Learning Research Assistant, Birla Institute of Technology <span>Ranchi</span></h3><span class="when">Jul 2021 – Jul 2023</span>
-      <p>Built a physics-informed model of population dynamics and analysed the stability of its solutions.</p></div>
-  </section>
-
-  <section class="tight">
-    <h2>Research and publications</h2>
-    <div class="row"><h3>Role of ecosystem services by bats in crop pest management</h3><span class="when">2026</span><p>Co-author. <i>Discontinuity, Nonlinearity, and Complexity</i> 15(2), 223–240.</p></div>
-    <div class="row"><h3>Synthetic minority oversampling using a multivariate Gaussian distribution</h3><span class="when">2023</span><p>Unpublished paper.</p></div>
-    <div class="row"><h3>Replications</h3><span class="when">For Factity</span><p>Endogenous steering resistance; GRAM, for modular deployment; toy models of superposition, explained in Telugu.</p></div>
-  </section>
-
-  <section>
-    <h2>Tools</h2>
-    <dl>
-      <dt>Judges and evals</dt><dd>Inspect, lm-evaluation-harness, HELM, Promptfoo, DeepEval, HarmBench, Garak, PyRIT</dd>
-      <dt>Training, inference</dt><dd>PyTorch, Transformers, TRL, PEFT, LoRA, SFT, DPO, GRPO, vLLM, Ollama, LLM APIs</dd>
-      <dt>Interpretability</dt><dd>TransformerLens, SAELens, Captum, SHAP, LIME</dd>
-      <dt>Pipelines, interfaces</dt><dd>FastAPI, PostgreSQL, Redis, MLflow, Prefect, Airflow, Docker, SageMaker, Next.js, React, Plotly</dd>
-      <dt>Languages</dt><dd>Python, TypeScript, JavaScript, SQL, Cypher, Java, C#, C, LaTeX</dd>
-    </dl>
-  </section>
-
-  <div class="two">
-    <section class="tight">
-      <h2>Volunteering</h2>
-      <div class="row"><h3>Society for Data Science</h3><span class="when">2020 – now</span><p>Teach junior developers and run technical events.</p></div>
-      <div class="row"><h3>Saint Francis Hospice</h3><span class="when">2025 – now</span><p>Help run the charity shop.</p></div>
-      <div class="row"><h3>Indian Mathematical Society</h3><span class="when">2022</span><p>Taught supervised learning; coordinated events.</p></div>
-    </section>
-    <section class="tight">
-      <h2>Awards</h2>
-      <div class="row"><h3>Winner, ELAN Hackathon</h3><span class="when">OfS and IBM, UK</span></div>
-      <div class="row"><h3>Postgraduate Data Science Scholarship</h3><span class="when">OfS, UK</span></div>
-      <div class="row"><h3>MTTS Programme, Level 1</h3><span class="when">IIT Madras</span></div>
-    </section>
+<!-- ============================== PAGE 1 ============================== -->
+<section class="page">
+  <div class="sky">
+  <div class="strip">
+    <span class="brand">MN</span><span class="x">✕</span><span class="lbl">Curriculum Vitae</span>
+    <span class="pg"><span>01</span> / 02</span>
   </div>
-</div>
+
+  <header class="hero">
+    <p class="eyebrow"><span class="tri"></span>Prepared for Sampura Research</p>
+    <h1>Mukul <br>Namagiri<em>.</em></h1>
+    <div class="contact">
+      <a href="mailto:mukul.namagiri.pm@gmail.com"><span class="label">Email:</span><b>mukul.namagiri.pm@gmail.com</b></a>
+      <div><span class="label">Mobile:</span><b>+91-9550121741</b></div>
+      <a href="https://github.com/mukullight"><span class="label">Github:</span><b>github.com/mukullight</b></a>
+      <a href="https://mukullight.github.io/sampura_cv/"><span class="label">Portfolio:</span><b>Mukul-website</b></a>
+    </div>
+  </header>
+  RIDGE
+  </div>
+
+  <section class="sec">
+    <div class="sec-h"><span class="no"><span class="tri"></span>01</span><h2>Experience</h2></div>
+
+    <article class="role">
+      <div class="meta"><div class="mhead"><span class="logo"><img src="../docs/images/work/sobha-realty.svg" alt="Sobha realty logo"></span><div class="mt"><span class="when">Sep 2026 – present</span><span class="org">Sobha realty</span></div></div><span class="loc">Hyderabad, India</span><span class="now">Current</span></div>
+      <div class="body">
+        <h3>AI Engineer</h3>
+        <ul class="bul">
+          <li><b>Sales analytics Dashboard:</b> Developed a sales intel dashboard to streamline various sales analytics identifying bottlenecks and providing transparency within the organization</li>
+          <li><b>:</b> Streamlined CRM systems, sales funnels, and customer demographic data by developing custom internal tools, optimizing daily and monthly sales tracking alongside sales team performance metrics.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="role">
+      <div class="meta"><div class="mhead"><span class="logo"><img src="../docs/images/work/Fact-ity.png" alt="Factity - NCL logo"></span><div class="mt"><span class="when">Sep 2024 – Present</span><span class="org">Factity - NCL</span></div></div><span class="loc">Milton Keynes, UK</span></div>
+      <div class="body">
+        <h3>AI Developer (Independent Contractor)</h3>
+        <ul class="bul two">
+          <li><b>Transformer Model Internals:</b> Explored transformer architecture internals, mechanistic interpretability, and internal representations.</li>
+          <li><b>Statistical Learning Theory:</b> Documented machine learning from a statistical learning theory perspective with rigorous proofs, corollaries, and definitions.</li>
+          <li><b>Mathematical Foundations for AI:</b> Created introductory guides on linear algebra, calculus, and probability &amp; statistics tailored for machine learning practitioners.</li>
+          <li><b>Reinforcement Learning Adaptation:</b> Adapted reinforcement learning content from another language into a new, more interactive format.</li>
+          <li><b>Gradient Stability via Weight Constraints:</b> Developed weight-constraining techniques to address vanishing/exploding gradients, enhancing model robustness against adversarial inputs.</li>
+          <li><b>AI Scaling Policies &amp; Human Progress:</b> Authored perspective pieces on how scaling policies should guide AI development to align with sustainable human progress.</li>
+          <li><b>AI Diplomacy &amp; Model Weights as Currency:</b> Proposed a futuristic economic framework where AI model weights serve as a novel form of currency in international diplomacy.</li>
+          <li><b>Agentic AI Technology Perspective:</b> Shared insights and a personal vision on the trajectory and implications of agentic AI systems.</li>
+          <li><b>Chain-of-Thought Interpretability:</b> Advocated for examining model internals through chain-of-thought reasoning to boost interpretability and AI safety.</li>
+          <li><b>First Contact Thought Experiment:</b> Designed a thought experiment exploring the human psyche and a hypothetical first-encounter scenario between humans and an AGI.</li>
+          <li><b>Duality of AI Minds:</b> Contrasted saintly and sinister AI perspectives to examine behavioral extremes and the dual nature of artificial minds.</li>
+          <li><b>Historical Mishaps for AI Risk Planning:</b> Analyzed nuclear, biological, and cyber incidents from history to extract lessons for proactive AI risk management.</li>
+          <li><b>Key Questions in AI Safety &amp; Governance:</b> Compiled foundational questions to steer research and public discourse in AI safety and governance.</li>
+          <li><b>Satire on AI Training Data Unfairness:</b> Created a satirical commentary on biases and unfairness embedded in AI training data.</li>
+        </ul>
+      </div>
+    </article>
+    <article class="role">
+      <div class="meta"><div class="mhead"><span class="logo"><img src="../docs/images/work/blockchain.png" alt="Blockchain Advisors - Steam House logo"></span><div class="mt"><span class="when">Feb 2024 – Apr 2024</span><span class="org">Blockchain Advisors - Steam House</span></div></div><span class="loc">Birmingham, UK</span></div>
+      <div class="body">
+        <h3>Software Engineer</h3>
+        <ul class="bul">
+          <li><b>Automation &amp; RPA:</b> Developed automated document generation scripts using Python docx modules, producing investment reports for 100+ firms across the EU and UK.</li>
+          <li><b>ETL LLMs:</b> Optimized data workflows by creating ETL pipelines that reduced cleaning time by 50%; prototyped local LLM implementations using Ollama and LangChain.</li>
+        </ul>
+      </div>
+    </article>
+    <article class="role">
+      <div class="meta"><div class="mhead"><span class="logo"><img src="../docs/images/work/uni.png" alt="Birla Institute of Technology logo"></span><div class="mt"><span class="when">Jul 2021 – Jul 2023</span><span class="org">Birla Institute of Technology</span></div></div><span class="loc">India</span></div>
+      <div class="body">
+        <h3>Machine Learning Research Assistant</h3>
+        <ul class="bul">
+          <li><b>Physics-Informed ML:</b> Developed a physics-informed machine learning model for [Target Application/Outcome].</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  DUNE
+  <footer class="foot"><span class="word">Mukul Namagiri<span>.</span></span><span>mukul.namagiri.pm@gmail.com · +91-9550121741</span></footer>
+</section>
+
+<!-- ============================== PAGE 2 ============================== -->
+<section class="page">
+  <div class="sky low">
+  <div class="strip">
+    <span class="brand">MN</span><span class="x">✕</span><span class="lbl">Curriculum Vitae</span><span class="x">·</span><span class="lbl for">Prepared for Sampura Research</span>
+    <span class="pg"><span>02</span> / 02</span>
+  </div>
+  </div>
+
+  <section class="sec" style="margin-top:1.2mm">
+    <div class="sec-h"><span class="no"><span class="tri"></span>02</span><h2>Education</h2></div>
+    <div class="edu">
+      <article class="deg feat">
+        <div class="top dhead"><span class="logo" style="width:9mm;height:9mm"><img src="../docs/images/work/bcu.jpg" alt="Birmingham City University logo"></span><h3>Birmingham City University</h3></div>
+        <span class="loc">Birmingham, United Kingdom</span>
+        <span class="when">September 2023 - January 2024</span>
+        <p class="what">Master of Science - Artificial Intelligence : Grade: Merit</p>
+        <p class="courses"><span class="k">Courses:</span> Python, Applied AI, AI safety, Machine Learning, Fin Tech, Risk and Portfolio Management</p>
+      </article>
+      <article class="deg">
+        <div class="top dhead"><span class="logo" style="width:9mm;height:9mm"><img src="../docs/images/education/uni.png" alt="Birla Institute of Technology logo"></span><h3>Birla Institute of Technology</h3></div>
+        <span class="loc">Ranchi, India</span>
+        <span class="when">July 2020 - June 2023</span>
+        <p class="what">Bachelor of Science:- Mathematics and Computer Science : GPA: 9.0</p>
+        <p class="courses"><span class="k">Courses:</span> Operating Systems, Data Structures and Algorithms, DBMS and Networking, Mathematical Analysis and Algebra</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><span class="no"><span class="tri"></span>03</span><h2>Projects</h2></div>
+    <div class="proj">
+      <article class="pc">
+        <span class="n">01</span>
+        <h3>CMCL Flood Monitoring System</h3>
+        <span class="tag">(Geospatial Analytics, Real-Time Systems)</span>
+        <p>Developed a high-precision dashboard for the Dept. of Environment, Food &amp; Rural Affairs processing real-time metrics for immediate flood station alerts. Features interactive GeoJSON-based maps and persistent data storage.</p>
+        <p class="tech"><b>Tech:</b> Python, Render, Redis, PL/SQL, GeoJSON.</p>
+      </article>
+      <article class="pc">
+        <span class="n">02</span>
+        <h3>NULLVAL</h3>
+        <span class="tag">(Data Engineering, Open Source)</span>
+        <p>Developed an open-source Python library for automated data cleaning, featuring advanced numerical techniques for outlier treatment and optimal null value replacement in dataframes.</p>
+        <p class="tech"><b>Tech:</b> Python, NumPy, Pandas, Scikit-learn.</p>
+      </article>
+      <article class="pc">
+        <span class="n">03</span>
+        <h3>TOKVIZ – Token Visualizer</h3>
+        <span class="tag">(Interpretability, LLM Tools)</span>
+        <p>Designed a visualization tool to compare tokenization patterns across different language models using color-coded property mapping to aid in model interpretability.</p>
+        <p class="tech"><b>Tech:</b> Next.js, React, Transformers, Python, LLM APIs.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><span class="no"><span class="tri"></span>04</span><h2>Skills Summary</h2></div>
+    <div class="skills sklist">
+      <div class="skr"><h4><span>01</span>Languages:</h4><p>CSS, Cypher, HTML, Java, Javascript, LATEX, PHP, Python, Ruby, SQL, TypeScript, C#</p></div>
+      <div class="skr"><h4><span>02</span>AI Safety Frameworks:</h4><p>NIST AI RMF, OWASP LLM Top-10, MITRE ATLAS, EU AI Act, ISO/IEC 42001, SaferAI Framework, Constitutional AI (CAI), RLHF, DPO</p></div>
+      <div class="skr"><h4><span>03</span>AI Safety Tools:</h4><p>Garak, PyRIT, Giskard, DeepEval, Promptfoo, LLM Guard, Guardrails AI, NeMo Guardrails, AWS Bedrock Guardrails, ART (Adversarial Robustness Toolbox), Foolbox, TextAttack, Rebuff, HarmBench</p></div>
+      <div class="skr"><h4><span>04</span>Interpretability:</h4><p>TransformerLens, SAELens, Pyvene, Neuronpedia, SHAP, LIME, Captum, InterpretML</p></div>
+      <div class="skr"><h4><span>05</span>Safety Monitoring:</h4><p>Langfuse, Arize Phoenix, WhyLabs, Weights &amp; Biases (W&amp;B), Evidently AI</p></div>
+      <div class="skr"><h4><span>06</span>Alignment &amp; Fine-Tuning:</h4><p>TRL, OpenRLHF, LLaMA-Factory, Axolotl</p></div>
+      <div class="skr"><h4><span>07</span>Formal Verification:</h4><p>Lean 4, Coq, Z3, Dafny, TrustInSoft Analyzer</p></div>
+      <div class="skr"><h4><span>08</span>Deep Learning:</h4><p>Scikit-learn, NLTK, SpaCy, TensorFlow, Keras, PyTorch, TensorFlow Probability, Pyro</p></div>
+      <div class="skr"><h4><span>09</span>Platforms:</h4><p>Linux, Web, Windows, Arduino, Raspberry Pi, AWS, GCP, Alibaba Cloud, IBM Cloud, Chroma</p></div>
+      <div class="skr"><h4><span>10</span>Soft Skills:</h4><p>Leadership, Event Management, Writing, Public Speaking, Time Management</p></div>
+      <div class="skr"><h4><span>11</span>System Design:</h4><p>Load balancing, horizontal &amp; vertical scaling, Sharding &amp; partition tolerance, CAP implementation, Replication, Failure detection, Idempotency, cloud native security, debugging, testing, validation, Distributed Computing</p></div>
+      <div class="skr wide"><h4><span>12</span>Libraries:</h4><p>TransformerLens, SAELens, Pyvene, Neuronpedia, Gemma Scope, TRL, OpenRLHF, LLaMA-Factory, Axolotl, Safe-RLHF, Alignment Handbook, PyRIT, Garak, DeepTeam, Promptfoo, Mindgard, Giskard, LLMFuzzer, Vigil, DeepEval, UK AISI Inspect, Guardrails AI, NeMo Guardrails, LLM Guard, ART, Foolbox, CleverHans, TextAttack, AdvSecureNet, LangFuse, Arize Phoenix, WhyLabs, NetCal, Fortuna, OOD-Bench, SHAP, LIME, Captum, InterpretML, AIX360, AI Fairness 360, TrustInSoft Analyzer, Rebuff, OpenAI Evals, lm-evaluation-harness, HELM, TruthfulQA, HarmBench, BeaverTails, WildGuard</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="bottom">
+      <div class="mini">
+        <h4><span class="tri"></span>Volunteer Experience</h4>
+      <div class="v">
+        <div class="top"><span class="vorg"><span class="logo sm"><img src="../docs/images/work/saint-francis-hospice.png" alt="Saint Francis Hospice logo"></span><span class="org">Saint Francis Hospice</span></span><span class="when">2025 – Present</span></div>
+        <span class="role-t">Charity Volunteer · London, United Kingdom</span>
+        <p><b>Fundraising Support:</b> Assisting in the operations of the charity shop to raise essential funds for hospice care and community outreach programmes</p>
+      </div>
+      <div class="v">
+        <div class="top"><span class="vorg"><span class="logo sm"><img src="../docs/images/education/sds.png" alt="Society for Data Science logo"></span><span class="org">Society for Data Science</span></span><span class="when">2020 – Present</span></div>
+        <span class="role-t">Volunteer Educator · Ranchi, India</span>
+        <p><b>Mentorship &amp; Open Source:</b> Organizing technical events and conducting classes for junior developers; leading the development of various non-profit open-source projects.</p>
+      </div>
+      </div>
+      <div class="mini">
+        <h4><span class="tri"></span>Python Packages</h4>
+        <ul>
+          <li><span class="n">01</span><span><b>NULLVAL:</b> A Python library for automated data cleaning and outlier treatment utilizing numerical techniques for optimal value replacement.</span></li>
+          <li><span class="n">02</span><span><b>Factity:</b> Developer and maintainer of an AI safety platform focused on model alignment; engineered the landing page and backend systems.</span></li>
+        </ul>
+        
+      </div>
+      <div class="mini">
+        <h4><span class="tri"></span>Certifications</h4>
+        <ul>
+          <li><span class="n">01</span><span>AI Explainability 360 for AI and ML – IBM</span></li>
+          <li><span class="n">02</span><span>Postgraduate Data Science Scholarship – Office for Students (OfS), UK</span></li>
+          <li><span class="n">03</span><span>Python for Data Science &amp; Algorithms – GeeksforGeeks</span></li>
+        </ul>
+        <h4><span class="tri"></span>Honors &amp; Awards</h4>
+        <ul>
+          <li><span class="n">01</span><span>Winner, ELAN Hackathon – OFS, IBM, United Kingdom</span></li>
+          <li><span class="n">02</span><span>Selected for MTTS Programme (Level 1) – Indian Institute of Technology, Madras</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  DUNE
+  <footer class="foot"><span class="word">Mukul Namagiri<span>.</span></span><a href="https://mukullight.github.io/sampura_cv/">Portfolio: Mukul-website · github.com/mukullight</a></footer>
+</section>
+
 </body>
 </html>

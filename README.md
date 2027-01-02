@@ -24,6 +24,7 @@ python3 application/build.py      # rebuild both PDFs and the link preview (need
 mkdocs gh-deploy                  # publish to the gh-pages branch
 ```
 
+- The CV in `application/cv.html` uses the same wording as the CV in [deployapollo](https://github.com/Mukullight/deployapollo). Only the stylesheet and the "Prepared for" line belong to this application.
 - The letter lives in `application/letter_body.html`. The PDF and the Cover letter page both read it.
 - Every graphic is a real result. The threshold table in `docs/research.md` feeds three of them:
   - the 1,314 dots on the home page, one per test file. `hooks.py` passes the table over at build time, and stops the build if a percentage isn't a whole number of files.

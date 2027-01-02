@@ -19,7 +19,10 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / 'docs/assets'
+THEME = (HERE.parent / 'theme/main.html').read_text()
 PARTS = {'LINE': (HERE / 'line.svg.html').read_text(), 'BODY': (HERE / 'letter_body.html').read_text()}
+for key in ('ridge', 'dune'):  # the CV wears the site's own sky line and sand
+    PARTS[key.upper()] = re.search(rf'<svg class="{key}".*?</svg>', THEME, re.S).group()
 
 
 def chrome(name, *args):
