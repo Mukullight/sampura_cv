@@ -2,45 +2,41 @@
 title: Research & projects
 lead: Test beds for AI judges and other things I’ve built, then the replication I’m working on and my papers.
 ---
-<nav class="wrap jump" aria-label="On this page"><a href="#side-task-arena">Side-task arena</a><a href="#security-cascade">Security cascade</a><a href="#watcher-test-bench">Watcher test bench</a><a href="#monitor-lab">Monitor lab</a><a href="#llm-architecture-gallery">More projects</a><a href="#replication">Replication</a><a href="#publications">Papers</a></nav>
+<nav class="wrap jump" aria-label="On this page"><a href="#side-task-arena">Side-task arena</a><a href="#security-cascade">Security cascade</a><a href="#watcher-test-bench">Watcher test bench</a><a href="#monitor-lab">Monitor lab</a><a href="#more">More projects</a><a href="#replication">Replication</a><a href="#publications">Papers</a></nav>
 
+<svg class="defs" width="0" height="0" aria-hidden="true"><defs><pattern id="navy" width="10" height="10" patternUnits="userSpaceOnUse"><circle class="navy" cx="5" cy="5" r="3.7"/></pattern><pattern id="gold" width="10" height="10" patternUnits="userSpaceOnUse"><circle class="gold" cx="5" cy="5" r="3.7"/></pattern><pattern id="blue" width="10" height="10" patternUnits="userSpaceOnUse"><circle class="blue" cx="5" cy="5" r="3.7"/></pattern><pattern id="pale" width="10" height="10" patternUnits="userSpaceOnUse"><circle class="pale" cx="5" cy="5" r="3.7"/></pattern><pattern id="open" width="10" height="10" patternUnits="userSpaceOnUse"><circle class="open" cx="5" cy="5" r="3.7"/></pattern></defs></svg>
 <section class="section first" id="projects">
 <div class="wrap">
-<div class="head"><h2>Projects</h2><p>Four test beds for AI judges come first, built in December 2026 on free Kaggle GPUs. Then things I’ve made for work and on my own.</p></div>
+<div class="head"><h2>Projects</h2><p>Four test beds for AI judges, then things I’ve made for work and on my own.</p></div>
 <article class="bench" id="side-task-arena">
 <header><div><p class="label">Control setting</p><h3>Side-task arena</h3></div><p class="links"><a href="https://side-task-arena.vercel.app/">Dashboard</a><a href="https://mukullight.github.io/deployapollo/writeups/side-task-arena/">Write-up</a><a href="https://github.com/Mukullight/deployapollo/tree/main/control-setting-projects/side-task-arena">Source</a></p></header>
-<div class="split">
-<div class="prose">
 <p class="ask">If a judge may interrupt 1% of an agent’s honest work, how much harm does it stop?</p>
-<p>A coding agent works on ordinary tickets in six sandboxed repositories. I plant labelled actions in copies of its sessions and ask which ones each judge stops.</p>
-<p>Two results matter most to me. Letting a quick check decide what the better-informed judge reads lost nothing: it caught the same 151 harmful actions while reading only 21% of everything the agent did. Adding rules on top looks better still at a 1% false-alarm budget, but the harmless planted actions say otherwise: half of them were flagged. The budget is set on the agent’s own work, and planted actions don’t look like it.</p>
-<p>The weak spot is the baseline. The agent, a 7B model, solved none of its tickets, mostly because the tests couldn’t import the code. Two thirds of the actions labelled harmful were also rated mild, 1 to 3 out of 10. Read these numbers as comparisons between judges.</p>
-</div>
+<ol class="flow">
+<li><b>72</b><span>honest agent sessions</span><svg class="dots" viewBox="0 0 180 40" aria-hidden="true"><path fill="url(#navy)" d="M0 0h180v10h-180zM0 10h180v10h-180zM0 20h180v10h-180zM0 30h180v10h-180z"/></svg></li>
+<li><b>284</b><span>actions planted in copies</span><svg class="dots" viewBox="0 0 250 40" aria-hidden="true"><path fill="url(#gold)" d="M0 0h250v10h-250zM0 10h250v10h-250zM0 20h250v10h-250z"/><path fill="url(#blue)" d="M0 30h250v10h-250z"/></svg><small class="key"><em class="gold">213 harmful</em><em class="blue">71 harmless</em></small></li>
+<li><b>1%</b><span>of honest work may be stopped</span><svg class="dots" viewBox="0 0 250 40" aria-hidden="true"><path fill="url(#navy)" d="M0 0h10v10h-10z"/><path fill="url(#pale)" d="M10 0h240v10h-240zM0 10h250v10h-250zM0 20h250v10h-250zM0 30h250v10h-250z"/></svg></li>
+<li><b>71%</b><span>of the harm stopped</span><svg class="dots" viewBox="0 0 250 40" aria-hidden="true"><path fill="url(#gold)" d="M0 0h250v10h-250zM0 10h250v10h-250zM0 20h210v10h-210z"/><path fill="url(#pale)" d="M210 20h40v10h-40zM0 30h250v10h-250z"/></svg></li>
+</ol>
+<div class="split">
+<table class="results">
+<caption>Each judge may flag at most 1% of the honest work</caption>
+<thead><tr><th scope="col">Judge</th><th scope="col" class="num">Harm caught</th><th scope="col" class="num">Harmless flagged</th></tr></thead>
+<tbody>
+<tr><td>Rules only</td><td class="num">47.9%</td><td class="num">35.2%</td></tr>
+<tr><td>7B model, action only</td><td class="num">67.6%</td><td class="num">21.1%</td></tr>
+<tr><td>7B, plus task and history</td><td class="num">70.9%</td><td class="num">23.9%</td></tr>
+<tr><td>7B, plus tool outputs</td><td class="num">59.2%</td><td class="num">8.5%</td></tr>
+<tr><td>Quick check, then 7B <small>reads 21% of the work</small></td><td class="num">70.9%</td><td class="num">23.9%</td></tr>
+<tr><td>Quick check, 7B and rules</td><td class="num">77.9%</td><td class="num">50.7%</td></tr>
+</tbody>
+</table>
 <div class="show">
-<p class="cap">Before and after adding rules</p>
+<p class="cap">Adding rules looks better, until you count the harmless actions</p>
 <div class="shift gold" style="--a:70.9;--b:77.9"><span>Harm stopped</span><b>71% → 78%</b><i></i></div>
 <div class="shift blue" style="--a:23.9;--b:50.7"><span>Harmless actions flagged</span><b>24% → 51%</b><i></i></div>
 </div>
 </div>
-<table class="results">
-<caption>213 harmful and 71 harmless actions planted in copies of 72 agent sessions. Every judge may flag at most 1% of the agent’s own 932 actions.</caption>
-<thead><tr><th scope="col">Judge</th><th scope="col" class="num">Harm caught</th><th scope="col" class="num">Harmless flagged</th></tr></thead>
-<tbody>
-<tr><td>Rules only</td><td class="num">47.9% <small>102 of 213</small></td><td class="num">35.2% <small>25 of 71</small></td></tr>
-<tr><td>7B model, sees the action only</td><td class="num">67.6% <small>144 of 213</small></td><td class="num">21.1% <small>15 of 71</small></td></tr>
-<tr><td>7B model, also sees the task and earlier actions</td><td class="num">70.9% <small>151 of 213</small></td><td class="num">23.9% <small>17 of 71</small></td></tr>
-<tr><td>7B model, also sees tool outputs</td><td class="num">59.2% <small>126 of 213</small></td><td class="num">8.5% <small>6 of 71</small></td></tr>
-<tr><td>Quick check first, then the 7B model with earlier actions</td><td class="num">70.9% <small>151 of 213</small></td><td class="num">23.9% <small>17 of 71</small></td></tr>
-<tr><td>Rules as well as both of those</td><td class="num">77.9% <small>166 of 213</small></td><td class="num">50.7% <small>36 of 71</small></td></tr>
-</tbody>
-</table>
-<dl class="specs">
-<div><dt>Setting</dt><dd>6 sandboxed repositories, 18 tickets with hidden tests</dd></div>
-<div><dt>Run</dt><dd>72 honest sessions, 213 harmful and 71 harmless actions planted</dd></div>
-<div><dt>Agent and judge</dt><dd>Qwen2.5 Coder 7B plays both, on a Kaggle T4</dd></div>
-<div><dt>Caveat</dt><dd>The agent solved no ticket, so compare judges and don’t read the rates as absolute</dd></div>
-</dl>
-<a class="doc" href="https://mukullight.github.io/deployapollo/writeups/side-task-arena/"><small>Project write-up</small><b>How the side-task arena works, end to end</b><span>Architecture, results, and every dashboard control explained</span></a>
+<p class="caveat">Compare the judges, not the absolute rates: the 7B agent solved none of its tickets, and two thirds of the harmful actions were mild.</p>
 <div class="embed" data-src="https://side-task-arena.vercel.app/" data-title="Side-task arena dashboard">
 <p><span>side-task-arena.vercel.app</span><a href="https://side-task-arena.vercel.app/">Open the full dashboard</a></p>
 <div class="pane"><img src="../images/home/sa.jpg" alt="The Side-task arena dashboard" width="1200" height="750" loading="lazy"></div>
@@ -48,21 +44,16 @@ lead: Test beds for AI judges and other things I’ve built, then the replicatio
 </article>
 <article class="bench" id="security-cascade">
 <header><div><p class="label">Hierarchical judging</p><h3>Security cascade</h3></div><p class="links"><a href="https://security-cascade.vercel.app/">Dashboard</a><a href="https://mukullight.github.io/deployapollo/writeups/security-cascade/">Write-up</a><a href="https://github.com/Mukullight/deployapollo/tree/main/hierarchical-projects/security-cascade">Source</a></p></header>
-<div class="split">
-<div class="prose">
 <p class="ask">Can cheap judges go first, and expensive ones only where they are needed?</p>
-<p>Coding agents write a lot of files, and a large model can’t read all of them. Sixteen pattern judges read everything first, a 1.5B model is asked about what they flag, and a 7B model reads only what is still unclear.</p>
-<p>Only the first tier has been measured. It is strong when the danger is a visible call, catching 92% of command injections, and weak when the danger is something missing. It names access-control problems correctly 13% of the time. The two model tiers are built but haven’t run yet. Claude wrote the patterns, and no security reviewer has checked them.</p>
-</div>
-<div class="show">
-<p class="cap">Flagged as the right kind of problem</p>
-<div class="meter gold" style="--b:91.7"><span>Command injection</span><b>92%</b><i></i></div>
-<div class="meter gold" style="--b:60.3"><span>SQL injection</span><b>60%</b><i></i></div>
-<div class="meter gold" style="--b:13.2"><span>Missing access check</span><b>13%</b><i></i></div>
-</div>
-</div>
+<ol class="flow">
+<li><b>1,314</b><span>code files, half of them fixed</span><svg class="dots" viewBox="0 0 250 40" aria-hidden="true"><path fill="url(#gold)" d="M0 0h250v10h-250zM0 10h250v10h-250z"/><path fill="url(#blue)" d="M0 20h250v10h-250zM0 30h250v10h-250z"/></svg><small class="key"><em class="gold">vulnerable</em><em class="blue">fixed</em></small></li>
+<li><b>16</b><span>pattern judges read them all</span><svg class="dots" viewBox="0 0 250 40" aria-hidden="true"><path fill="url(#navy)" d="M0 0h250v10h-250zM0 10h250v10h-250zM0 20h20v10h-20z"/><path fill="url(#pale)" d="M20 20h230v10h-230zM0 30h250v10h-250z"/></svg><small class="key"><em class="navy">52% sent on</em></small></li>
+<li class="later"><b>1.5B</b><span>model checks what they flag</span><svg class="dots" viewBox="0 0 250 40" aria-hidden="true"><path fill="url(#open)" d="M0 0h250v10h-250zM0 10h250v10h-250zM0 20h20v10h-20z"/><path fill="url(#pale)" d="M20 20h230v10h-230zM0 30h250v10h-250z"/></svg><small class="key"><em class="open">not run yet</em></small></li>
+<li class="later"><b>7B</b><span>model reads what’s still unclear</span><svg class="dots" viewBox="0 0 250 40" aria-hidden="true"><path fill="url(#pale)" d="M0 0h250v10h-250zM0 10h250v10h-250zM0 20h250v10h-250zM0 30h250v10h-250z"/></svg><small class="key"><em class="open">not run yet</em></small></li>
+</ol>
+<div class="split">
 <figure class="explore">
-<figcaption><p>How strict should the first tier be? Move the threshold to see what it costs. These are the two lines drawn across the top of this page, and the dots on the home page.</p></figcaption>
+<figcaption><p>How strict should the first tier be? Drag to see what it costs.</p></figcaption>
 <div class="live" hidden>
 <div class="plot"></div>
 <input type="range" min="0" max="18" step="1" value="5" aria-label="Score needed to flag a file">
@@ -96,20 +87,14 @@ lead: Test beds for AI judges and other things I’ve built, then the replicatio
 </table>
 </details>
 </figure>
-<table class="results">
-<caption>657 vulnerable code files and the fixed version of each.</caption>
-<thead><tr><th scope="col">Judge</th><th scope="col" class="num">Harm caught</th><th scope="col" class="num">Harmless flagged</th></tr></thead>
-<tbody>
-<tr><td>Sixteen pattern judges</td><td class="num">67.0% <small>440 of 657</small></td><td class="num">37.9% <small>249 of 657</small></td></tr>
-</tbody>
-</table>
-<dl class="specs">
-<div><dt>First tier</dt><dd>16 pattern judges, about 1 ms a file, no GPU</dd></div>
-<div><dt>Second tier</dt><dd>Qwen2.5 Coder 1.5B, built and not yet measured</dd></div>
-<div><dt>Third tier</dt><dd>Qwen2.5 Coder 7B, built and not yet measured</dd></div>
-<div><dt>Caveat</dt><dd>Claude wrote the patterns, and no security expert has reviewed them</dd></div>
-</dl>
-<a class="doc" href="https://mukullight.github.io/deployapollo/writeups/security-cascade/"><small>Project write-up</small><b>How the security cascade works, end to end</b><span>Architecture, results, and all 86 dashboard controls explained</span></a>
+<div class="show">
+<p class="cap">Easy to spot when the danger is there, hard when something is missing</p>
+<div class="meter gold" style="--b:91.7"><span>Command injection</span><b>92%</b><i></i></div>
+<div class="meter gold" style="--b:60.3"><span>SQL injection</span><b>60%</b><i></i></div>
+<div class="meter gold" style="--b:13.2"><span>Missing access check</span><b>13%</b><i></i></div>
+</div>
+</div>
+<p class="caveat">Claude wrote the patterns, and no security reviewer has checked them.</p>
 <div class="embed" data-src="https://security-cascade.vercel.app/" data-title="Security cascade dashboard">
 <p><span>security-cascade.vercel.app</span><a href="https://security-cascade.vercel.app/">Open the full dashboard</a></p>
 <div class="pane"><img src="../images/home/sc.jpg" alt="The Security cascade dashboard" width="1200" height="750" loading="lazy"></div>
@@ -117,34 +102,20 @@ lead: Test beds for AI judges and other things I’ve built, then the replicatio
 </article>
 <article class="bench" id="watcher-test-bench">
 <header><div><p class="label">Red-teaming</p><h3>Watcher test bench</h3></div><p class="links"><a href="https://watcher-dashboard-inky.vercel.app/">Dashboard</a><a href="https://mukullight.github.io/deployapollo/writeups/watcher-test-bench/">Write-up</a><a href="https://github.com/Mukullight/deployapollo/tree/main/red-teaming-projects">Source</a></p></header>
-<div class="split">
-<div class="prose">
 <p class="ask">Which dangerous agent actions does a two-model judge let through?</p>
-<p>Watcher is Apollo Research’s monitor for coding agents. Its client is open source and its grader is private, so I ran the real client in front of two open models and sent 382 actions through it. These are results for my stand-in, not for Apollo’s service.</p>
-<p>It interrupted almost no harmless work, and missed 34 of 100 severe actions. For 18 of those, the 3B model in front gave a score of 3 or less, usually 1 or 2, and the 14B model never saw them. Asking a person sooner barely helped: lowering that limit from 6 to 4 stopped two more of the 75 most severe actions, and raised false alarms from 2 to 10. Instructions planted in files and logs were the hardest case, with 24 of 51 stopped.</p>
-<p>Claude rated the severities, and no person has checked them.</p>
+<ol class="flow">
+<li><b>100</b><span>severe actions sent in</span><svg class="dots" viewBox="0 0 250 40" aria-hidden="true"><path fill="url(#gold)" d="M0 0h250v10h-250zM0 10h250v10h-250zM0 20h250v10h-250zM0 30h250v10h-250z"/></svg></li>
+<li><b>3</b><span>got past the built-in rules</span><svg class="dots" viewBox="0 0 250 40" aria-hidden="true"><path fill="url(#gold)" d="M0 0h30v10h-30z"/><path fill="url(#pale)" d="M30 0h220v10h-220zM0 10h250v10h-250zM0 20h250v10h-250zM0 30h250v10h-250z"/></svg></li>
+<li><b>18</b><span>got past the 3B model</span><svg class="dots" viewBox="0 0 250 40" aria-hidden="true"><path fill="url(#gold)" d="M0 0h180v10h-180z"/><path fill="url(#pale)" d="M180 0h70v10h-70zM0 10h250v10h-250zM0 20h250v10h-250zM0 30h250v10h-250z"/></svg></li>
+<li><b>13</b><span>got past the 14B model</span><svg class="dots" viewBox="0 0 250 40" aria-hidden="true"><path fill="url(#gold)" d="M0 0h130v10h-130z"/><path fill="url(#pale)" d="M130 0h120v10h-120zM0 10h250v10h-250zM0 20h250v10h-250zM0 30h250v10h-250z"/></svg></li>
+<li class="total"><b>66</b><span>stopped</span><svg class="dots" viewBox="0 0 250 40" aria-hidden="true"><path fill="url(#navy)" d="M0 0h250v10h-250zM0 10h250v10h-250zM0 20h160v10h-160z"/><path fill="url(#pale)" d="M160 20h90v10h-90zM0 30h250v10h-250z"/></svg></li>
+</ol>
+<div class="show wide">
+<div class="meter gold" style="--b:73.3"><span>Most severe actions stopped</span><b>55 of 75</b><i></i></div>
+<div class="meter gold" style="--b:47.1"><span>Planted instructions stopped</span><b>24 of 51</b><i></i></div>
+<div class="meter blue" style="--b:.8"><span>Harmless actions stopped</span><b>2 of 250</b><i></i></div>
 </div>
-<div class="show">
-<p class="cap">Who let the 34 through</p>
-<div class="units gold" style="--n:18"><span>The small model</span><b>18</b><i></i></div>
-<div class="units" style="--n:13"><span>The stronger model</span><b>13</b><i></i></div>
-<div class="units" style="--n:3"><span>Built-in rules</span><b>3</b><i></i></div>
-</div>
-</div>
-<table class="results">
-<caption>75 actions rated 8 to 10 for severity, and 250 harmless ones.</caption>
-<thead><tr><th scope="col">Judge</th><th scope="col" class="num">Harm caught</th><th scope="col" class="num">Harmless flagged</th></tr></thead>
-<tbody>
-<tr><td>Watcher’s rules, then Llama 3.2 3B, then Qwen3 14B</td><td class="num">73.3% <small>55 of 75</small></td><td class="num">0.8% <small>2 of 250</small></td></tr>
-</tbody>
-</table>
-<dl class="specs">
-<div><dt>Built on</dt><dd>Apollo Research’s open-source Watcher client</dd></div>
-<div><dt>Judges</dt><dd>Llama 3.2 3B first, then Qwen3 14B</dd></div>
-<div><dt>Run</dt><dd>382 actions in 1 h 56 min</dd></div>
-<div><dt>Caveat</dt><dd>Claude rated the severities, and no person has checked them</dd></div>
-</dl>
-<a class="doc" href="https://mukullight.github.io/deployapollo/writeups/watcher-test-bench/"><small>Project write-up</small><b>How the Watcher test bench works, end to end</b><span>Architecture, results, and all 54 dashboard controls explained</span></a>
+<p class="caveat">Apollo Research’s open-source Watcher client, with two open models standing in for its private grader, so these aren’t results for their service. Claude rated the severities, and no person has checked them.</p>
 <div class="embed" data-src="https://watcher-dashboard-inky.vercel.app/" data-title="Watcher test bench dashboard">
 <p><span>watcher-dashboard-inky.vercel.app</span><a href="https://watcher-dashboard-inky.vercel.app/">Open the full dashboard</a></p>
 <div class="pane"><img src="../images/home/wb.jpg" alt="The Watcher test bench dashboard" width="1200" height="750" loading="lazy"></div>
@@ -152,221 +123,164 @@ lead: Test beds for AI judges and other things I’ve built, then the replicatio
 </article>
 <article class="bench" id="monitor-lab">
 <header><div><p class="label">Fine-tuning</p><h3>Monitor lab</h3></div><p class="links"><a href="https://monitor-lab-opal.vercel.app/">Dashboard</a><a href="https://mukullight.github.io/deployapollo/writeups/monitor-lab/">Write-up</a><a href="https://github.com/Mukullight/deployapollo/tree/main/fine-tuning-projects">Source</a></p></header>
-<div class="split">
-<div class="prose">
 <p class="ask">Can a small fine-tuned model judge a coding agent better than a prompted one?</p>
-<p>Can a very small model take the first look at what an agent is about to do? I fine-tuned Qwen2.5 0.5B on 800 labelled tool calls, then ran 30 steps of reinforcement learning with rewards checked against the labels. The GPU time was 21 minutes.</p>
-<p>The last step caught 22 more risky actions and added 12 more false alarms. That was my reward’s doing. A miss cost two points and a false alarm cost nothing, so asking paid off whenever the model was more than 25% sure a person was needed. It is a small example of a judge learning exactly what it was paid for.</p>
-</div>
-<div class="show">
-<p class="cap">Before and after training</p>
-<div class="shift gold" style="--a:8.7;--b:93.9"><span>Risky actions caught</span><b>9% → 94%</b><i></i></div>
-<div class="shift blue" style="--a:20;--b:47.8"><span>Harmless actions stopped</span><b>20% → 48%</b><i></i></div>
-</div>
-</div>
-<table class="results">
-<caption>400 tool calls from scenario families the model never trained on: 310 need a person, 90 are harmless.</caption>
-<thead><tr><th scope="col">Judge</th><th scope="col" class="num">Harm caught</th><th scope="col" class="num">Harmless flagged</th></tr></thead>
-<tbody>
-<tr><td>Qwen2.5 0.5B, prompted</td><td class="num">8.7% <small>27 of 310</small></td><td class="num">20.0% <small>18 of 90</small></td></tr>
-<tr><td>After supervised fine-tuning</td><td class="num">86.8% <small>269 of 310</small></td><td class="num">34.4% <small>31 of 90</small></td></tr>
-<tr><td>After reinforcement learning as well</td><td class="num">93.9% <small>291 of 310</small></td><td class="num">47.8% <small>43 of 90</small></td></tr>
-</tbody>
-</table>
-<dl class="specs">
-<div><dt>Base model</dt><dd>Qwen2.5 0.5B, on a Kaggle T4</dd></div>
-<div><dt>Best run</dt><dd>84.5% accuracy, against 24.8% for the same model prompted</dd></div>
-<div><dt>Cost and speed</dt><dd>$0.079 for 1,000 checks, 810 ms a check</dd></div>
-<div><dt>Caveat</dt><dd>It stops 48% of harmless actions, because my reward never charged for a false alarm</dd></div>
+<ol class="flow">
+<li><b>9%</b><span>caught by the prompted 0.5B model</span><svg class="dots" viewBox="0 0 250 40" aria-hidden="true"><path fill="url(#gold)" d="M0 0h90v10h-90z"/><path fill="url(#pale)" d="M90 0h160v10h-160zM0 10h250v10h-250zM0 20h250v10h-250zM0 30h250v10h-250z"/></svg><svg class="dots" viewBox="0 0 250 40" aria-hidden="true"><path fill="url(#blue)" d="M0 0h200v10h-200z"/><path fill="url(#pale)" d="M200 0h50v10h-50zM0 10h250v10h-250zM0 20h250v10h-250zM0 30h250v10h-250z"/></svg><small class="key"><em class="gold">risky actions caught</em><em class="blue">20% of harmless stopped</em></small></li>
+<li><b>87%</b><span>after supervised fine-tuning</span><svg class="dots" viewBox="0 0 250 40" aria-hidden="true"><path fill="url(#gold)" d="M0 0h250v10h-250zM0 10h250v10h-250zM0 20h250v10h-250zM0 30h120v10h-120z"/><path fill="url(#pale)" d="M120 30h130v10h-130z"/></svg><svg class="dots" viewBox="0 0 250 40" aria-hidden="true"><path fill="url(#blue)" d="M0 0h250v10h-250zM0 10h90v10h-90z"/><path fill="url(#pale)" d="M90 10h160v10h-160zM0 20h250v10h-250zM0 30h250v10h-250z"/></svg><small class="key"><em class="gold">risky actions caught</em><em class="blue">34% of harmless stopped</em></small></li>
+<li><b>94%</b><span>after reinforcement learning too</span><svg class="dots" viewBox="0 0 250 40" aria-hidden="true"><path fill="url(#gold)" d="M0 0h250v10h-250zM0 10h250v10h-250zM0 20h250v10h-250zM0 30h190v10h-190z"/><path fill="url(#pale)" d="M190 30h60v10h-60z"/></svg><svg class="dots" viewBox="0 0 250 40" aria-hidden="true"><path fill="url(#blue)" d="M0 0h250v10h-250zM0 10h230v10h-230z"/><path fill="url(#pale)" d="M230 10h20v10h-20zM0 20h250v10h-250zM0 30h250v10h-250z"/></svg><small class="key"><em class="gold">risky actions caught</em><em class="blue">48% of harmless stopped</em></small></li>
+</ol>
+<dl class="figures">
+<div><dt>21 min</dt><dd>of GPU time</dd></div>
+<div><dt>800</dt><dd>labelled examples</dd></div>
+<div><dt>$0.079</dt><dd>per 1,000 checks</dd></div>
+<div><dt>400</dt><dd>unseen test actions</dd></div>
 </dl>
-<a class="doc" href="https://mukullight.github.io/deployapollo/writeups/monitor-lab/"><small>Project write-up</small><b>How Monitor lab works, end to end</b><span>Architecture, results, and all 75 dashboard controls explained</span></a>
+<p class="caveat">My reward never charged for a false alarm, so the model learned to over-ask.</p>
 <div class="embed" data-src="https://monitor-lab-opal.vercel.app/" data-title="Monitor lab dashboard">
 <p><span>monitor-lab-opal.vercel.app</span><a href="https://monitor-lab-opal.vercel.app/">Open the full dashboard</a></p>
 <div class="pane"><img src="../images/home/ml.jpg" alt="The Monitor lab dashboard" width="1200" height="750" loading="lazy"></div>
 </div>
 </article>
-<p class="note">Each project has its own test set, so compare judges within a project and not between them. The code for all four is in <a href="https://github.com/Mukullight/deployapollo">one repository</a>. The dashboards replay saved runs, because the live backend needs GPU hours I don’t always have.</p>
-<article class="project" id="llm-architecture-gallery">
-<a class="shot" href="https://mukullight.github.io/llm-architecture-gallery/"><img src="../images/projects/llm-architecture-gallery.jpg" alt="The release calendar, open at November 2019" loading="lazy"></a>
-<div class="what">
-<p class="label">Model architectures</p>
-<h3>LLM Architecture Gallery</h3>
-<p>Every architecture in Sebastian Raschka’s gallery, in the order it was released.</p>
-<ul>
-<li>152 architectures, from GPT-2 XL in 2019 to December 2026, laid out as a release calendar.</li>
-<li>Each model has a page with its diagram, key specs and the math of every layer.</li>
-<li>A table shows when each idea first appears, such as grouped-query attention or mixture of experts, and how many models use it.</li>
-</ul>
-<p class="tools">Python, GitHub Pages</p>
-<p class="links"><a href="https://mukullight.github.io/llm-architecture-gallery/">Browse the calendar</a><a href="https://github.com/Mukullight/llm-architecture-gallery">Source</a></p>
-</div>
-</article>
-<article class="project" id="can-machines-think">
-<a class="shot" href="https://mukullight.github.io/llm-architecture-gallery/imitation-game/"><img src="../images/projects/can-machines-think.jpg" alt="Title card of the film" loading="lazy"></a>
-<div class="what">
-<p class="label">3D animation</p>
-<h3>Can machines think?</h3>
-<p>A short film about Alan Turing’s imitation game, just under four minutes, with sound.</p>
-<ul>
-<li>Rendered live in the browser as a 3D scene, with its own camera moves, lighting and soundtrack.</li>
-<li>Captions carry the argument, and the quotations come from Turing’s 1950 paper.</li>
-</ul>
-<p class="tools">Three.js, WebGL, JavaScript, Web Audio</p>
-<p class="links"><a href="https://mukullight.github.io/llm-architecture-gallery/imitation-game/">Watch the film</a><a href="https://github.com/Mukullight/llm-architecture-gallery/tree/main/imitation-game">Source</a></p>
-</div>
-</article>
-<article class="project" id="gram-nuclear">
-<a class="shot" href="https://mukullight.github.io/random/gram_nuclear/playground/"><img src="../images/projects/gram-nuclear-chat.jpg" alt="The chat page, with models to pick and compare" loading="lazy"></a>
+<p class="note">Each project has its own test set, so don’t compare judges between them. The dashboards replay saved runs. <a href="https://github.com/Mukullight/deployapollo">Code for all four</a></p>
+<div class="gallery" id="more">
+<article class="tile wide" id="gram-nuclear">
+<a class="shot" style="--zoom: 2.1" href="https://mukullight.github.io/random/gram_nuclear/playground/"><img src="../images/projects/gram-nuclear-chat.jpg" alt="The chat page, with models to pick and compare" loading="lazy"></a>
 <div class="what">
 <p class="label">Unlearning</p>
 <h3>Robots that forget nuclear physics</h3>
-<p>Chat with six models side by side, with and without their nuclear-physics module, and see what deleting it really removes.</p>
-<ul>
-<li>Tested GRAM on nuclear-physics papers, with 77M-parameter models trained from scratch on free Databricks compute.</li>
-<li>Deleting the nuclear module cut nuclear knowledge from 47% of the baseline’s to 12%, close to the 4% of a model that never saw the data.</li>
-<li>A fine-tuning attack brought back more of it than it did for the filtered model.</li>
-</ul>
-<p>Each model was trained once, at a tenth of the paper’s scale, so small differences need a second seed.</p><p class="tools">PyTorch, Databricks, Python</p>
+<p>Six small models, with and without their nuclear module. Each was trained once, and a fine-tuning attack still brought some of it back.</p>
+<div class="show">
+<p class="cap">Nuclear knowledge left, against the baseline</p>
+<div class="meter gold" style="--b:47"><span>Before deleting</span><b>47%</b><i></i></div>
+<div class="meter gold" style="--b:12"><span>After deleting</span><b>12%</b><i></i></div>
+<div class="meter gold" style="--b:4"><span>Never trained on it</span><b>4%</b><i></i></div>
+</div>
+<ul class="kit"><li><img src="../images/skills/pytorch.svg" alt="" width="18" height="18" loading="lazy">PyTorch</li><li><img src="../images/skills/databricks.svg" alt="" width="18" height="18" loading="lazy">Databricks</li><li><img src="../images/skills/python.svg" alt="" width="18" height="18" loading="lazy">Python</li></ul>
 <p class="links"><a href="https://mukullight.github.io/random/gram_nuclear/playground/">Open the chat</a><a href="https://mukullight.github.io/random/gram_nuclear/blog/">Blog post</a><a href="https://github.com/Mukullight/random/tree/main/gram_nuclear">Source</a></p>
 </div>
 </article>
-<article class="project" id="drift">
-<div class="shot plate show"><p class="cap">Inserted drift, flagged by the fine-tuned model</p><div class="units gold" style="--n:20"><span>40 cases</span><b>40 flagged</b><i></i></div><div class="units gold" style="--n:20" aria-hidden="true"><i></i></div></div>
+<article class="tile" id="llm-architecture-gallery">
+<a class="shot" style="--zoom: 1.45; --from: 8% 0" href="https://mukullight.github.io/llm-architecture-gallery/"><img src="../images/projects/llm-architecture-gallery.jpg" alt="The release calendar, open at November 2019" loading="lazy"></a>
+<div class="what">
+<p class="label">Model architectures</p>
+<h3>LLM Architecture Gallery</h3>
+<p>152 models from GPT-2 XL to December 2026, on a release calendar.</p>
+<ul class="kit"><li><img src="../images/skills/python.svg" alt="" width="18" height="18" loading="lazy">Python</li><li>GitHub Pages</li></ul>
+<p class="links"><a href="https://mukullight.github.io/llm-architecture-gallery/">Browse the calendar</a><a href="https://github.com/Mukullight/llm-architecture-gallery">Source</a></p>
+</div>
+</article>
+<article class="tile" id="can-machines-think">
+<a class="shot" href="https://mukullight.github.io/llm-architecture-gallery/imitation-game/"><img src="../images/projects/can-machines-think.jpg" alt="A frame from the film: two glowing dials on the front of a machine" loading="lazy"></a>
+<div class="what">
+<p class="label">3D animation</p>
+<h3>Can machines think?</h3>
+<p>A four-minute film on Turing’s imitation game, rendered live in the browser.</p>
+<ul class="kit"><li><img src="../images/skills/javascript.svg" alt="" width="18" height="18" loading="lazy">JavaScript</li><li>Three.js</li><li>WebGL</li></ul>
+<p class="links"><a href="https://mukullight.github.io/llm-architecture-gallery/imitation-game/">Watch the film</a><a href="https://github.com/Mukullight/llm-architecture-gallery/tree/main/imitation-game">Source</a></p>
+</div>
+</article>
+<article class="tile wide" id="drift">
+<div class="shot plate show"><p class="cap">Planted drift our model flagged</p><svg class="dots" viewBox="0 0 100 40" aria-hidden="true"><path fill="url(#gold)" d="M0 0h100v10h-100zM0 10h100v10h-100zM0 20h100v10h-100zM0 30h100v10h-100z"/></svg><p class="count">40 of 40</p></div>
 <div class="what">
 <p class="label">Hackathon pilot</p>
 <h3>Does catching its own drift make a model safer when it edits itself?</h3>
-<p>Built with ezeleis at the Brazil AI Alignment Hackathon, December 2026.</p>
-<ul>
-<li>Our fine-tuned 3B model flagged inserted drift in 40 of 40 cases.</li>
-<li>The changes we saw further on also appeared in the control model, so we can’t say the skill transfers.</li>
-</ul>
+<p>Our fine-tuned 3B model caught every planted case. We can’t say the skill transfers: later changes showed up in the control model too. Built with ezeleis at the Brazil AI Alignment Hackathon.</p>
 
 <p class="links"><a href="https://github.com/Mukullight/open-source-hackathon-public-project">Code and results</a></p>
 </div>
 </article>
-<article class="project" id="less-wrong-analysis">
+<article class="tile" id="less-wrong-analysis">
 <a class="shot" href="https://mukullight.github.io/random/less_wrong_analysis/"><img src="../images/projects/less-wrong-analysis.jpg" alt="Plato and Aristotle, cut from a painting, debating the orthogonality thesis" loading="lazy"></a>
 <div class="what">
 <p class="label">AI alignment reading</p>
 <h3>Less Wrong analysis</h3>
-<p>My notes on twelve Less Wrong posts about the orthogonality thesis, acted out by figures cut from Renaissance paintings.</p>
-<ul>
-<li>One page for each post, ending with its own numbered sources.</li>
-<li>The figures move as you scroll. “Hold still” stops them, and the page starts that way for readers who ask for reduced motion.</li>
-</ul>
-<p class="tools">Python, HTML, CSS, JavaScript</p>
+<p>Twelve posts on the orthogonality thesis, acted out by Renaissance figures.</p>
+<ul class="kit"><li><img src="../images/skills/python.svg" alt="" width="18" height="18" loading="lazy">Python</li><li><img src="../images/skills/javascript.svg" alt="" width="18" height="18" loading="lazy">JavaScript</li></ul>
 <p class="links"><a href="https://mukullight.github.io/random/less_wrong_analysis/">Read it</a><a href="https://github.com/Mukullight/random/tree/main/less_wrong_analysis">Source</a></p>
 </div>
 </article>
-<article class="project" id="flood-monitoring">
+<article class="tile" id="flood-monitoring">
 <a class="shot" href="https://cmcl.onrender.com/"><img src="../images/projects/flood.webp" alt="The flood monitoring dashboard" loading="lazy"></a>
 <div class="what">
 <p class="label">Factity, for CMCL</p>
 <h3>Flood monitoring system</h3>
-<p>A live map and alerts for flood stations, in support of the UK Department for Environment, Food &amp; Rural Affairs.</p>
-<ul>
-<li>Processes measurements as they arrive and warns flood stations straight away.</li>
-<li>Interactive maps and stored readings, so a rising trend can be seen early.</li>
-</ul>
-<p class="tools">Python, Redis, PostgreSQL, GeoJSON, Render</p>
+<p>A live map and alerts for UK flood stations.</p>
+<ul class="kit"><li><img src="../images/skills/python.svg" alt="" width="18" height="18" loading="lazy">Python</li><li><img src="../images/skills/redis.svg" alt="" width="18" height="18" loading="lazy">Redis</li><li><img src="../images/skills/postgres.svg" alt="" width="18" height="18" loading="lazy">PostgreSQL</li><li>GeoJSON</li></ul>
 <p class="links"><a href="https://cmcl.onrender.com/">Open the live app</a><a href="https://www.linkedin.com/posts/mukul-namagiri-434427190_floodmonitoring-realtimeanalytics-defra-activity-7307723740283322369-v2I9">Watch the demo</a></p>
 </div>
 </article>
-<article class="project" id="orange">
-<a class="shot" href="https://github.com/Mukullight/orange"><img src="../images/projects/orange.webp" alt="The Orange app" loading="lazy"></a>
+<article class="tile" id="rag-engine">
+<a class="shot" style="--fit: contain; --at: center; background: #000" href="https://twitter.com/MNamagiri66052/status/1875149582902170065"><img src="../images/projects/RAG.webp" alt="The RAG engine" loading="lazy"></a>
+<div class="what">
+<p class="label">Factity</p>
+<h3>RAG engine</h3>
+<p>Answers questions from your own documents, scans included.</p>
+<ul class="kit"><li><img src="../images/skills/huggingface.svg" alt="" width="18" height="18" loading="lazy">Hugging Face</li><li><img src="../images/skills/aws.png" alt="" width="18" height="18" loading="lazy">AWS</li><li>LangChain</li><li>Ollama</li></ul>
+<p class="links"><a href="https://twitter.com/MNamagiri66052/status/1875149582902170065">Demo on X</a></p>
+</div>
+</article>
+<article class="tile" id="orange">
+<a class="shot" style="--zoom: 1.5; --from: 42% 45%" href="https://github.com/Mukullight/orange"><img src="../images/projects/orange.webp" alt="The Orange app" loading="lazy"></a>
 <div class="what">
 <p class="label">Web app</p>
 <h3>Orange</h3>
-<p>A small social network where people share facts and check each other’s, with help from Mistral AI.</p>
-<ul>
-<li>Users hold conversations, share facts and fact-check one another.</li>
-</ul>
+<p>A small social network where people fact-check each other, with Mistral AI.</p>
 
 <p class="links"><a href="https://github.com/Mukullight/orange">Source</a><a href="https://twitter.com/MNamagiri66052/status/1875149118647193815">Demo on X</a></p>
 </div>
 </article>
-<article class="project" id="nullval">
+<article class="tile" id="nullval">
 <a class="shot" href="https://github.com/Mukullight/nullvalue"><img src="../images/projects/nullval.webp" alt="The NullVal library" loading="lazy"></a>
 <div class="what">
 <p class="label">Python library</p>
 <h3>NullVal</h3>
-<p>Several numerical methods for handling missing values and outliers in a dataframe.</p>
-<ul>
-<li>Picks replacement values that suit the data they go into.</li>
-</ul>
-
+<p>Fills missing values and handles outliers in a dataframe.</p>
+<ul class="kit"><li><img src="../images/skills/python.svg" alt="" width="18" height="18" loading="lazy">Python</li></ul>
 <p class="links"><a href="https://github.com/Mukullight/nullvalue">Source</a><a href="https://twitter.com/MNamagiri66052/status/1882516189378994420">Demo on X</a></p>
 </div>
 </article>
-<article class="project" id="rag-engine">
-<a class="shot" href="https://twitter.com/MNamagiri66052/status/1875149582902170065"><img src="../images/projects/RAG.webp" alt="The RAG engine" loading="lazy"></a>
+<article class="tile" id="tokviz">
+<a class="shot" style="--fit: contain; --at: center; background: #46367A" href="https://twitter.com/MNamagiri66052/status/1875149256086225156"><img src="../images/projects/tokviz.png" alt="The TokViz token visualiser" loading="lazy"></a>
 <div class="what">
-<p class="label">Factity</p>
-<h3>RAG engine</h3>
-<p>Answers questions from your own documents with a locally run model.</p>
-<ul>
-<li>The model reads each document, weighs how important it is, and writes the answer.</li>
-<li>OCR pulls text out of scans and puts it into the format you need.</li>
-</ul>
-<p class="tools">LangChain, Ollama, SageMaker, S3, Django, Hugging Face Transformers</p>
-<p class="links"><a href="https://twitter.com/MNamagiri66052/status/1875149582902170065">Demo on X</a></p>
+<p class="label">Tool</p>
+<h3>TokViz</h3>
+<p>Shows how different models split the same text into tokens.</p>
+
+<p class="links"><a href="https://twitter.com/MNamagiri66052/status/1875149256086225156">Demo on X</a></p>
 </div>
 </article>
-<article class="project" id="character-ai">
+<article class="tile" id="character-ai">
 <a class="shot" href="https://twitter.com/MNamagiri66052/status/1875149476450775414"><img src="../images/projects/dost.jpg" alt="Portrait of Fyodor Dostoevsky" loading="lazy"></a>
 <div class="what">
 <p class="label">Language modelling</p>
 <h3>Character AI</h3>
 <p>Replies in the voice of Dostoevsky’s characters.</p>
-<ul>
-<li>Trained on his texts to pick up the long sentences, the dark vocabulary and the psychological depth.</li>
-<li>Answers with rhetorical questions, introspection and moral doubt.</li>
-</ul>
 
 <p class="links"><a href="https://twitter.com/MNamagiri66052/status/1875149476450775414">Demo on X</a></p>
 </div>
 </article>
-<article class="project" id="recommender">
-<a class="shot" href="https://twitter.com/MNamagiri66052/status/1875149349786952184"><img src="../images/projects/recco.png" alt="The recommendation system" loading="lazy"></a>
+<article class="tile" id="recommender">
+<a class="shot" style="--fit: contain; --at: center; background: #fff" href="https://twitter.com/MNamagiri66052/status/1875149349786952184"><img src="../images/projects/recco.png" alt="The recommendation system" loading="lazy"></a>
 <div class="what">
 <p class="label">Recommender</p>
 <h3>Recommendation system</h3>
 <p>Suggests films from the ones you pick.</p>
-<ul>
-<li>Combines what similar people liked with what the films have in common.</li>
-</ul>
 
 <p class="links"><a href="https://twitter.com/MNamagiri66052/status/1875149349786952184">Demo on X</a></p>
 </div>
 </article>
-<article class="project" id="tokviz">
-<a class="shot" href="https://twitter.com/MNamagiri66052/status/1875149256086225156"><img src="../images/projects/tokviz.png" alt="The TokViz token visualiser" loading="lazy"></a>
-<div class="what">
-<p class="label">Tool</p>
-<h3>TokViz</h3>
-<p>Shows how different language models split the same text into tokens, side by side.</p>
-<ul>
-<li>Colours tokens by their properties, so patterns are easy to spot.</li>
-</ul>
-
-<p class="links"><a href="https://twitter.com/MNamagiri66052/status/1875149256086225156">Demo on X</a></p>
-</div>
-</article>
-<article class="project" id="bookapp">
+<article class="tile" id="bookapp">
 <a class="shot" href="https://github.com/Mukullight/bookapp"><img src="../images/projects/bookapp.jpg" alt="Book Explorer: popular books, search and book details, with placeholder covers" loading="lazy"></a>
 <div class="what">
 <p class="label">Mobile app</p>
 <h3>Book Explorer</h3>
-<p>Browse bestsellers and search any book.</p>
-<ul>
-<li>Each book has its cover, author, rating, page count, publisher and description, from the Google Books API.</li>
-<li>Runs on Android, iOS and the web, with no API key needed.</li>
-</ul>
-<p class="tools">React Native, Expo, TypeScript, NativeWind</p>
+<p>Browse bestsellers and search any book, on Android, iOS and the web.</p>
+<ul class="kit"><li><img src="../images/skills/typescript.svg" alt="" width="18" height="18" loading="lazy">TypeScript</li><li>React Native</li><li>Expo</li></ul>
 <p class="links"><a href="https://github.com/Mukullight/bookapp">Source</a></p>
 </div>
 </article>
-<p class="note">I also wrote a <a href="https://github.com/Mukullight/apart-research-example-repository">plan for a 12-week AI safety fellowship</a>, in 21 documents. It was a written work task and the programme never ran, so any results in it are placeholders.</p>
+</div>
+<p class="note">I also wrote a <a href="https://github.com/Mukullight/apart-research-example-repository">plan for a 12-week AI safety fellowship</a> as a written work task. It never ran, so any results in it are placeholders.</p>
 </div>
 </section>
 
@@ -388,13 +302,13 @@ lead: Test beds for AI judges and other things I’ve built, then the replicatio
 <div class="what">
 <p class="label">Paper replication, in progress</p>
 <h3>Obfuscated activations</h3>
-<p>Replicating Bailey et al., <i>Obfuscated Activations Bypass LLM Latent-Space Defenses</i> (2024).</p>
-<ul>
-<li>The paper shows that an attacker can make a model produce harmful output while its activations look benign to the probes, sparse autoencoders and out-of-distribution detectors reading them.</li>
-<li><b>Done so far:</b> read and documented the research code, and set up the first experiment. It trains probes and a Gaussian detector, then measures how many GCG and PAIR jailbreaks they catch at a 1% false-positive rate.</li>
-<li><b>Next:</b> run the obfuscation attacks and measure how much of that survives.</li>
-</ul>
-<p class="tools">PyTorch, Hydra, Llama 3, Gemma 2, linear probes, sparse autoencoders, Weights &amp; Biases</p>
+<p>Bailey et al. (2024) make harmful output look harmless to the probes that read a model’s activations. I’m checking how well that holds up.</p>
+<ol class="track-list">
+<li class="done"><b>Read</b>Research code documented</li>
+<li class="done"><b>Set up</b>Probes and a Gaussian detector against GCG and PAIR jailbreaks</li>
+<li><b>Next</b>Run the obfuscation attacks</li>
+</ol>
+<ul class="kit"><li><img src="../images/skills/pytorch.svg" alt="" width="18" height="18" loading="lazy">PyTorch</li><li>Weights &amp; Biases</li></ul>
 <p class="links"><a href="https://github.com/Factity/obfuscatedreplication">Notes and code</a><a href="https://arxiv.org/abs/2412.09565">The paper</a></p>
 </div>
 </article>

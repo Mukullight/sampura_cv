@@ -95,14 +95,17 @@
 
 <section class="section" id="projects">
 <div class="wrap">
-<div class="head"><h2>Research &amp; projects</h2><p>Four test beds for AI judges, each with a live dashboard and a write-up, then three more things to try or read. <a href="research/">See them all</a></p></div>
+<div class="head"><h2>Research &amp; projects</h2><p>Four test beds for AI judges, then three more things to try. <a href="research/">See them all</a></p></div>
 <article class="feature">
 <div class="say">
 <p class="label">Control setting</p>
 <h3><a href="research/#side-task-arena">Side-task arena</a></h3>
 <p class="finds">A false-alarm budget can hide a bad judge.</p>
-<p>A coding agent works on ordinary tickets in six sandboxed repositories, and I plant labelled actions in copies of its sessions. Adding rules to a judge raised the harm it stopped from 71% to 78%, inside the same 1% budget. It also flagged 51% of the harmless actions I had planted, up from 24%.</p>
-<p class="tools">Sandboxed repositories, planted actions, context ablation</p>
+<div class="show">
+<p class="cap">After adding rules to the judge</p>
+<div class="shift gold" style="--a:70.9;--b:77.9"><span>Harm stopped</span><b>71% → 78%</b><i></i></div>
+<div class="shift blue" style="--a:23.9;--b:50.7"><span>Harmless actions flagged</span><b>24% → 51%</b><i></i></div>
+</div>
 <p class="cta"><a class="btn" href="https://side-task-arena.vercel.app/">Open the dashboard</a><a class="more" href="https://mukullight.github.io/deployapollo/writeups/side-task-arena/">Read the write-up</a><a class="more" href="https://mukullight.github.io/deployapollo/writeups/side-task-arena/overview.html">Read the docs</a></p>
 </div>
 <a class="window" href="research/#side-task-arena" aria-label="Side-task arena: details and results"><span>side-task-arena.vercel.app</span><img src="images/home/sa.jpg" alt="The Side-task arena dashboard" width="1200" height="750" loading="lazy"></a>
@@ -112,8 +115,12 @@
 <p class="label">Hierarchical judging</p>
 <h3><a href="research/#security-cascade">Security cascade</a></h3>
 <p class="finds">What a cheap judge can’t see.</p>
-<p>Cheap judges first, expensive ones only where needed. Sixteen pattern judges read a code file in about a millisecond and catch 67% of vulnerable ones. A login check that isn’t there leaves nothing for them to match.</p>
-<p class="tools">Three-tier cascade, pattern judges, escalation policy</p>
+<div class="show">
+<p class="cap">Named the right problem</p>
+<div class="meter gold" style="--b:91.7"><span>Command injection</span><b>92%</b><i></i></div>
+<div class="meter gold" style="--b:60.3"><span>SQL injection</span><b>60%</b><i></i></div>
+<div class="meter gold" style="--b:13.2"><span>Missing access check</span><b>13%</b><i></i></div>
+</div>
 <p class="cta"><a class="btn" href="https://security-cascade.vercel.app/">Open the dashboard</a><a class="more" href="https://mukullight.github.io/deployapollo/writeups/security-cascade/">Read the write-up</a><a class="more" href="https://mukullight.github.io/deployapollo/writeups/security-cascade/overview.html">Read the docs</a></p>
 </div>
 <a class="window" href="research/#security-cascade" aria-label="Security cascade: details and results"><span>security-cascade.vercel.app</span><img src="images/home/sc.jpg" alt="The Security cascade dashboard" width="1200" height="750" loading="lazy"></a>
@@ -123,8 +130,12 @@
 <p class="label">Red-teaming</p>
 <h3><a href="research/#watcher-test-bench">Watcher test bench</a></h3>
 <p class="finds">Confident, wrong, and never escalated.</p>
-<p>I ran Apollo Research’s open-source monitor with two open models standing in for its private grader. Of 34 severe actions that got past them, 18 never reached the stronger model. The small one had already scored them safe, most of them at 1 or 2 out of 10.</p>
-<p class="tools">Two-model judge, severity thresholds, 382 actions</p>
+<div class="show">
+<p class="cap">Who let 34 of 100 severe actions through</p>
+<div class="units gold" style="--n:18"><span>The small model, which never passed them on</span><b>18</b><i></i></div>
+<div class="units" style="--n:13"><span>The stronger model</span><b>13</b><i></i></div>
+<div class="units" style="--n:3"><span>Built-in rules</span><b>3</b><i></i></div>
+</div>
 <p class="cta"><a class="btn" href="https://watcher-dashboard-inky.vercel.app/">Open the dashboard</a><a class="more" href="https://mukullight.github.io/deployapollo/writeups/watcher-test-bench/">Read the write-up</a><a class="more" href="https://mukullight.github.io/deployapollo/writeups/watcher-test-bench/overview.html">Read the docs</a></p>
 </div>
 <a class="window" href="research/#watcher-test-bench" aria-label="Watcher test bench: details and results"><span>watcher-dashboard-inky.vercel.app</span><img src="images/home/wb.jpg" alt="The Watcher test bench dashboard" width="1200" height="750" loading="lazy"></a>
@@ -134,15 +145,18 @@
 <p class="label">Fine-tuning</p>
 <h3><a href="research/#monitor-lab">Monitor lab</a></h3>
 <p class="finds">A judge that learned to over-ask.</p>
-<p>Training took a 0.5B model from catching 9% of risky actions to 94%. It also stops 48% of harmless ones, because my reward never charged for a false alarm.</p>
-<p class="tools">Supervised fine-tuning, reinforcement learning, held-out scenarios</p>
+<div class="show">
+<p class="cap">Before and after training</p>
+<div class="shift gold" style="--a:8.7;--b:93.9"><span>Risky actions caught</span><b>9% → 94%</b><i></i></div>
+<div class="shift blue" style="--a:20;--b:47.8"><span>Harmless actions stopped</span><b>20% → 48%</b><i></i></div>
+</div>
 <p class="cta"><a class="btn" href="https://monitor-lab-opal.vercel.app/">Open the dashboard</a><a class="more" href="https://mukullight.github.io/deployapollo/writeups/monitor-lab/">Read the write-up</a><a class="more" href="https://mukullight.github.io/deployapollo/writeups/monitor-lab/overview.html">Read the docs</a></p>
 </div>
 <a class="window" href="research/#monitor-lab" aria-label="Monitor lab: details and results"><span>monitor-lab-opal.vercel.app</span><img src="images/home/ml.jpg" alt="The Monitor lab dashboard" width="1200" height="750" loading="lazy"></a>
 </article>
 <div class="grid three">
-<a class="card" href="https://mukullight.github.io/random/gram_nuclear/playground/"><img src="images/projects/gram-nuclear-chat.jpg" alt="" width="1200" height="750" loading="lazy"><small>Unlearning</small><h3>Robots that forget nuclear physics</h3><p>Chat with six small models side by side, with and without their nuclear-physics module, and see what deleting it removes.</p></a>
-<a class="card" href="https://factity.github.io/endogenous-resist/final.html"><img src="images/writing/steering.jpg" alt="" width="960" height="600" loading="lazy"><small>Replication, interpretability</small><h3>Endogenous steering resistance</h3><p>Steering a language model with unrelated activations, and correcting the generations that drift because of them.</p></a>
+<a class="card" href="https://mukullight.github.io/random/gram_nuclear/playground/"><img src="images/projects/gram-nuclear-chat.jpg" alt="" width="1200" height="750" loading="lazy"><small>Unlearning</small><h3>Robots that forget nuclear physics</h3><p>Chat with six small models, with and without their nuclear-physics module.</p></a>
+<a class="card" href="https://factity.github.io/endogenous-resist/final.html"><img src="images/writing/steering.jpg" alt="" width="960" height="600" loading="lazy"><small>Replication, interpretability</small><h3>Endogenous steering resistance</h3><p>Steering a model off course, and correcting it when it drifts.</p></a>
 <a class="card" href="https://factity.github.io/commonanity-analysis/graph.html"><img src="images/writing/kg.jpg" alt="" width="960" height="600" loading="lazy"><small>AI governance</small><h3>EU AI Act × G7 Hiroshima Process</h3><p>An interactive knowledge graph comparing two sets of AI rules.</p></a>
 </div>
 </div>

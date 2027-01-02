@@ -31,6 +31,7 @@ mkdocs gh-deploy                  # publish to the gh-pages branch
   - the chart under Security cascade on the same page, drawn by `docs/assets/site.js`.
   - the two lines under each page title. `application/header_line.py` prints their paths, which are pasted into `theme/main.html`.
 - The bars in each project’s results table read their lengths from the table itself. The small charts beside each project keep their own numbers in the same file, so change those by hand.
+- The rows of dots under each test bed are drawn in `docs/research.md` itself: one dot is one case, or one in a hundred. An outlined dot marks a step that hasn’t run. The thumbnails further down take `--zoom`, `--from`, `--fit` and `--at` in their `style` to choose what they show.
 - `docs/work/index.html` forwards the old `work/` address to Research & projects, so links shared before still land on the right project.
 - Gold always means harm caught. Blue always means something harmless flagged.
 - The menu is set in `mkdocs.yml`. Page titles and introductions are in the front matter of each file (`title`, `lead`, and `heading` when the page title differs from its menu name). Put a `lead` in quotes if it contains a colon.

@@ -7,7 +7,7 @@
   /* ---------- Things arrive as you reach them ---------- */
 
   function reveal() {
-    const items = document.querySelectorAll('.head, .areas > *, .notyet, .feature, .card, .rows a, .results tr, .explore, .split > *, .specs, .doc, .project, .role, .stack, .degrees article, .books li, .figure-row > *, .risks figure, .panel, .talk');
+    const items = document.querySelectorAll('.head, .areas > *, .notyet, .feature, .card, .rows a, .results tr, .explore, .flow li, .split > *, .show.wide, .figures, .tile, .project, .role, .stack, .degrees article, .books li, .figure-row > *, .risks figure, .panel, .talk');
     const arrive = new IntersectionObserver(entries => {
       let order = 0;
       for (const { target, isIntersecting, boundingClientRect } of entries) {
