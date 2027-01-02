@@ -5,7 +5,7 @@ lead: For the Member of Technical Staff role at Sampura Research, London.
 <section class="section first">
 <div class="wrap letter">
 <article class="paper prose">
-<p class="date">India, 27 December 2026</p>
+<p class="date">India, 2 January 2027</p>
 <!-- letter -->
 </article>
 <aside>
@@ -20,13 +20,11 @@ lead: For the Member of Technical Staff role at Sampura Research, London.
 <p class="cta"><a class="btn small" href="../assets/Mukul_Namagiri_Cover_Letter_Sampura.pdf">Letter as PDF</a><a class="btn ghost small" href="../assets/Mukul_Namagiri_CV_Sampura.pdf">CV as PDF</a></p>
 </div>
 <div class="panel">
-<h2>Mentioned in the letter</h2>
+<h2>My research, projects and writing</h2>
 <ul>
-<li><a href="../research/#watcher-test-bench">Testing Apollo’s monitor</a></li>
-<li><a href="../research/#side-task-arena">Rules plus a judge</a></li>
-<li><a href="../research/#monitor-lab">Training a 0.5B judge</a></li>
-<li><a href="../experience/#factity">Benchmarks tracker</a></li>
-<li><a href="https://sampura.org/leaderboard/">Alignment Judge Index</a></li>
+<li><a href="../research/">Research &amp; projects</a></li>
+<li><a href="../research/#side-task-arena">Test beds for AI judges</a></li>
+<li><a href="../writing/">Blog</a></li>
 </ul>
 </div>
 </aside>
@@ -35,7 +33,7 @@ lead: For the Member of Technical Staff role at Sampura Research, London.
 
 <section class="section tint">
 <div class="wrap">
-<div class="head"><h2>The three risks I worry about most</h2><p>Each one gets harder to manage if nobody can judge what a model is really doing, which is why I want to work on judges.</p></div>
+<div class="head"><h2>The three risks I worry about most</h2><p>Each one gets harder to manage if we can’t tell what a model is really doing, which is why I want to work on judges.</p></div>
 <div class="grid three risks">
 <figure><svg viewBox="0 0 400 280" role="img" aria-label="An atom, a flask and a radiation symbol">
   <circle cx="200" cy="140" r="120" fill="#C4872A" opacity=".08"/>
@@ -51,7 +49,7 @@ lead: For the Member of Technical Staff role at Sampura Research, London.
   <path d="M256 180 L332 180 L348 218 Q352 230 339 230 L249 230 Q236 230 240 218 Z" fill="#C4872A"/>
   <circle cx="282" cy="160" r="5" fill="none" stroke="#C4872A" stroke-width="2"/><circle cx="300" cy="142" r="3.5" fill="none" stroke="#C4872A" stroke-width="2"/><circle cx="292" cy="118" r="2.5" fill="#C4872A"/>
   <g transform="translate(352 52)"><circle r="17" fill="none" stroke="#C4872A" stroke-width="16" stroke-dasharray="17.8 17.8" transform="rotate(-90)"/><circle r="5" fill="#C4872A"/></g>
-</svg><figcaption><h3>Chemical, biological, radiological and nuclear</h3><p>Bioweapons, home-built bombs, pandemics</p></figcaption></figure>
+</svg><figcaption><h3>Chemical, biological, radiological &amp; nuclear</h3><p>Bioweapons, home-built bombs, pandemics</p></figcaption></figure>
 <figure><svg viewBox="0 0 400 280" role="img" aria-label="A large eye watching over a crowd of small figures">
   <circle cx="200" cy="80" r="74" fill="#C4872A" opacity=".08"/>
   <g stroke="#C4872A" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="4 5"><line x1="200" y1="84" x2="50" y2="160"/><line x1="200" y1="84" x2="110" y2="160"/><line x1="200" y1="84" x2="170" y2="160"/><line x1="200" y1="84" x2="230" y2="160"/><line x1="200" y1="84" x2="290" y2="160"/><line x1="200" y1="84" x2="350" y2="160"/></g>

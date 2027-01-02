@@ -152,7 +152,7 @@
 <div class="wrap">
 <div class="head"><h2>Everything else</h2></div>
 <nav class="rows" aria-label="Portfolio sections">
-<a href="letter/"><b>Cover letter</b><span>Why Sampura, and what I’d bring to work on judges</span></a>
+<a href="letter/"><b>Cover letter</b><span>Why I work on AI safety, and the risks I worry about</span></a>
 <a href="experience/"><b>Experience</b><span>Sobha Realty, Factity, Figg Wealth, volunteering</span></a>
 <a href="research/"><b>Research &amp; projects</b><span>Replications, projects, open source and papers</span></a>
 <a href="skills/"><b>Technical skills</b><span>AI safety toolkit, engineering, customer work</span></a>

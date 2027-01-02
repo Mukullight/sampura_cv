@@ -4,53 +4,10 @@
 <meta charset="utf-8">
 <title>Mukul Namagiri, CV</title>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,400&display=block" rel="stylesheet">
+<link rel="stylesheet" href="print.css">
 <style>
   /* The wording and order are the CV used in the other portfolios (deployapollo, application/cv.html).
-     Only this stylesheet belongs to Sampura: navy sky, cream page, gold dune, Newsreader and Archivo. */
-  @page { size: A4; margin: 0; }
-  :root {
-    --night: #1C2333; --night-2: #2B354C; --night-soft: #B3BAC8; --bg: #F5F2EB; --paper: #FBF9F4; --surface: #EAE6DB;
-    --ink: #232B3C; --soft: #5C616C; --gold: #C4872A; --gold-deep: #865B19; --gold-lit: #E8AE4A; --blue-lit: #8FB6E8; --sand: #DDA03A;
-    --rule: #DDD8CB; --line: #CFC8B6; --serif: Newsreader, Georgia, serif; --sans: Archivo, Arial, sans-serif; --px: 14mm;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  /* Small Newsreader is drawn wide; the 20 point drawing keeps the text on two pages */
-  body { font: 400 8pt/1.32 var(--serif); font-variation-settings: "opsz" 20; color: var(--ink); }
-  h1, h2 { font-variation-settings: normal; }
-  a { color: inherit; text-decoration: none; }
-  ul { list-style: none; }
-  .page { position: relative; display: flex; flex-direction: column; width: 210mm; min-height: 296.9mm; background: var(--bg); break-after: page; }
-  .page:last-child { break-after: auto; }
-
-  /* Sky */
-  .sky { background: linear-gradient(var(--night), var(--night-2)); color: var(--bg); }
-  .strip { display: flex; align-items: center; gap: 2.4mm; padding: 5.5mm var(--px) 0; font: 400 7.6pt/1 var(--sans); color: var(--night-soft); }
-  .brand { display: grid; place-items: center; width: 8mm; height: 8mm; padding-top: .4mm; border-radius: 50%; background: var(--bg); color: var(--night); font: 500 8.4pt/1 var(--serif); letter-spacing: -.02em; }
-  .strip .x { font-size: 6pt; }
-  .strip .lbl { color: var(--bg); font-weight: 500; }
-  .strip .lbl.for { color: var(--gold-lit); }
-  .strip .pg { margin-left: auto; font-variant-numeric: tabular-nums; }
-  .strip .pg span { color: var(--gold-lit); }
-  .low .strip { padding-top: 3.4mm; padding-bottom: 2.8mm; }
-  .low .brand { width: 7mm; height: 7mm; font-size: 7.4pt; }
-  .hero { padding: 5mm var(--px) 0; }
-  .eyebrow { font: 500 8.6pt/1.3 var(--sans); color: var(--gold-lit); }
-  .tri { display: none; }
-  .hero h1 { margin-top: 1.8mm; font-size: 42pt; font-weight: 300; line-height: 1.02; letter-spacing: -.03em; }
-  .hero h1 br { display: none; } /* one line here; the space is in the markup */
-  .hero h1 em { font-style: normal; color: var(--gold-lit); }
-  .contact { display: grid; grid-template-columns: 1.4fr 1fr 1.15fr .8fr; margin-top: 3.4mm; border-top: .25mm solid #ffffff2e; font-family: var(--sans); }
-  .contact > * { display: flex; flex-direction: column; gap: .7mm; padding-top: 2mm; }
-  .contact .label { font-size: 7pt; line-height: 1.3; color: var(--night-soft); }
-  .contact b { width: fit-content; font-size: 8.2pt; line-height: 1.35; font-weight: 500; }
-  .contact a b { border-bottom: .25mm solid var(--gold-lit); }
-  .ridge { display: block; width: 100%; height: 9mm; margin-top: 1mm; margin-bottom: -.7mm; }
-  .ridge path { fill: none; vector-effect: non-scaling-stroke; }
-  .ridge .land { fill: var(--bg); }
-  .ridge .first { stroke: var(--gold); stroke-width: 1.7pt; }
-  .ridge .second { stroke: #3F6CA8; stroke-width: 1pt; }
-
+     Only the styling belongs to this application. */
   /* Sections */
   .sec { padding: 0 var(--px); margin-top: 2.9mm; }
   .sky + .sec { margin-top: 1.6mm; }
@@ -123,12 +80,6 @@
   .v .when { font: 500 7pt/1.3 var(--sans); color: var(--gold-deep); white-space: nowrap; }
   .v .role-t { font: 400 6.8pt/1.35 var(--sans); color: var(--soft); }
   .v p { font-size: 7.75pt; line-height: 1.28; color: #3A4150; }
-
-  /* Dune */
-  .dune { display: block; flex: none; width: 100%; height: 4.5mm; margin-top: auto; margin-bottom: -.4mm; }
-  .dune .far { fill: #EBCB8E; } .dune .near { fill: var(--sand); }
-  .foot { display: flex; justify-content: space-between; align-items: baseline; padding: .6mm var(--px) 3.6mm; background: var(--sand); color: var(--night); font: 400 7.4pt/1.3 var(--sans); }
-  .foot .word { font: 400 11pt/1.2 var(--serif); letter-spacing: -.01em; }
 </style>
 </head>
 <body>
