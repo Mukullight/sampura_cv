@@ -6,18 +6,8 @@
 
   /* ---------- Things arrive as you reach them ---------- */
 
-  function countUp(el) {
-    const end = Number(el.textContent.replace(/\D/g, '')), from = performance.now();
-    const tick = now => {
-      const t = clamp((now - from) / 1300);
-      el.textContent = Math.round(end * (1 - (1 - t) ** 4)).toLocaleString('en-GB');
-      if (t < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }
-
   function reveal() {
-    const items = document.querySelectorAll('.head, .areas > *, .notyet, .feature, .card, .rows a, .figures, .results tr, .explore, .split > *, .specs, .doc, .project, .role, .stack, .degrees article, .books li, .figure-row > *, .risks figure, .panel, .talk');
+    const items = document.querySelectorAll('.head, .areas > *, .notyet, .feature, .card, .rows a, .results tr, .explore, .split > *, .specs, .doc, .project, .role, .stack, .degrees article, .books li, .figure-row > *, .risks figure, .panel, .talk');
     const arrive = new IntersectionObserver(entries => {
       let order = 0;
       for (const { target, isIntersecting, boundingClientRect } of entries) {
@@ -26,7 +16,6 @@
         arrive.unobserve(target);
         target.style.setProperty('--d', Math.min(order++, 6) * 0.07 + 's');
         target.classList.remove('wait', 'low');
-        target.querySelectorAll('[data-count]').forEach(countUp);
       }
     }, { rootMargin: '0px 0px -8% 0px' });
     for (const el of items) {
