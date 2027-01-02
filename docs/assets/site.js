@@ -17,7 +17,7 @@
   }
 
   function reveal() {
-    const items = document.querySelectorAll('.finding, .block > h2, .fit > div, .page h2, .results tr, .project > *, .timeline, .post, .asks tr, .shelf > div, .applying');
+    const items = document.querySelectorAll('.head, .areas > *, .notyet, .feature, .card, .rows a, .figures, .results tr, .explore, .split > *, .specs, .doc, .project, .role, .stack, .degrees article, .books li, .figure-row > *, .risks figure, .panel, .talk');
     const arrive = new IntersectionObserver(entries => {
       let order = 0;
       for (const { target, isIntersecting, boundingClientRect } of entries) {
@@ -306,6 +306,69 @@
     box.querySelector('.live').hidden = false;
     new ResizeObserver(draw).observe(plot);
   }
+
+  /* ---------- The bar: groups open on hover in the stylesheet, and on a click here ---------- */
+
+  document.querySelectorAll('.menu .group').forEach(group => {
+    const button = group.querySelector('button');
+    const open = on => { group.classList.toggle('open', on); button.setAttribute('aria-expanded', on); };
+    button.addEventListener('click', () => open(!group.classList.contains('open')));
+    group.addEventListener('focusout', e => { if (!group.contains(e.relatedTarget)) open(false); });
+    group.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') open(false); });
+    group.addEventListener('keydown', e => { if (e.key === 'Escape') { open(false); button.focus(); } });
+  });
+  const sheet = document.querySelector('.sheet');
+  document.addEventListener('click', e => { if (sheet.open && !sheet.contains(e.target)) sheet.open = false; });
+  sheet.addEventListener('keydown', e => { if (e.key === 'Escape') { sheet.open = false; sheet.firstElementChild.focus(); } });
+
+  /* ---------- Home: logos drift past, and the dunes answer the cards ---------- */
+
+  const track = document.querySelector('.track');
+  if (track && !still) {
+    const copy = track.firstElementChild.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    track.append(copy);
+    track.classList.add('moving');
+  }
+  const dunes = document.querySelector('.dunes');
+  if (dunes) document.querySelectorAll('.cards article, .crest').forEach(el => {
+    const area = el.classList[el.classList.length - 1];
+    const on = () => { dunes.dataset.on = area; }, off = () => { delete dunes.dataset.on; };
+    el.addEventListener('pointerenter', on);
+    el.addEventListener('pointerleave', off);
+    el.addEventListener('focusin', on);
+    el.addEventListener('focusout', off);
+  });
+
+  /* ---------- Blog: show one kind of post ---------- */
+
+  const filters = document.querySelector('.filters');
+  if (filters) {
+    filters.hidden = false;
+    filters.addEventListener('click', e => {
+      const chosen = e.target.closest('button');
+      if (!chosen) return;
+      filters.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === chosen));
+      document.querySelectorAll('.posts').forEach(s => { s.hidden = chosen.dataset.show !== 'all' && s.id !== chosen.dataset.show; });
+    });
+  }
+
+  /* ---------- Live sites: a picture until someone asks for the real one ---------- */
+
+  if (innerWidth > 760) document.querySelectorAll('.embed').forEach(box => {
+    const pane = box.querySelector('.pane'), button = document.createElement('button'), label = document.createElement('span');
+    label.className = 'btn';
+    label.textContent = 'Use it here';
+    button.type = 'button';
+    button.setAttribute('aria-label', `Load ${box.dataset.title} in this page`);
+    button.append(label);
+    button.addEventListener('click', () => {
+      const frame = Object.assign(document.createElement('iframe'), { src: box.dataset.src, title: box.dataset.title });
+      pane.replaceChildren(frame);
+      frame.focus();
+    });
+    pane.append(button);
+  });
 
   const field = document.querySelector('.field');
   if (field) dotField(field);

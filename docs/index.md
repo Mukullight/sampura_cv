@@ -10,7 +10,7 @@
 <dl class="facts">
 <div><dt>Applying for</dt><dd>Member of Technical Staff</dd></div>
 <div><dt>Office</dt><dd>London, and I would relocate</dd></div>
-<div><dt>Now</dt><dd>AI Engineer at Sobha Realty, AI Developer at Factity</dd></div>
+<div><dt>Now</dt><dd>AI Engineer at Sobha Realty<br>AI Developer at Factity</dd></div>
 </dl>
 </div>
 <div class="field" hidden>
@@ -22,6 +22,7 @@
 <input type="range" min="0" max="18" step="1" value="5" aria-label="Score needed to flag a file">
 </div>
 <div class="field-foot">
+<noscript><p class="field-note">My first-tier judges on 1,314 real code files, half of them vulnerable and half fixed, with the threshold at 0.30. <a href="work/#security-cascade">Read how it works</a>.</p></noscript>
 <p class="field-note" hidden>Each dot is a real code file, placed by the score my first-tier judges gave it. They flag everything to the right of the line. <b>Drag it</b> to make them stricter, or <a href="work/#security-cascade">read how it works</a>.</p>
 <div class="tally">
 <p class="gold"><b id="caught">67.0%</b>of vulnerable files caught</p>

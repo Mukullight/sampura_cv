@@ -13,7 +13,7 @@ Live site: https://mukullight.github.io/sampura_cv/
 python3 analysis/replay_arena.py
 ```
 
-Recomputes the Side-task arena rows on the Work page from the published run, including the harmless planted actions, which the original write-up doesn't report for the combined judges. Every other figure comes from the write-ups and published runs in [deployapollo](https://github.com/Mukullight/deployapollo).
+Recomputes the Side-task arena rows on the Representative projects page from the published run, including the harmless planted actions, which the original write-up doesn't report for the combined judges. Every other figure comes from the write-ups and published runs in [deployapollo](https://github.com/Mukullight/deployapollo).
 
 ## Working on it
 
@@ -27,11 +27,12 @@ mkdocs gh-deploy                  # publish to the gh-pages branch
 - The letter lives in `application/letter_body.html`. The PDF and the Cover letter page both read it.
 - Every graphic is a real result. The threshold table in `docs/work.md` feeds three of them:
   - the 1,314 dots on the home page, one per test file. `hooks.py` passes the table over at build time, and stops the build if a percentage isn't a whole number of files.
-  - the chart on the Work page, drawn by `docs/assets/site.js`.
+  - the chart under Security cascade on the Representative projects page, drawn by `docs/assets/site.js`.
   - the two lines under each page title. `application/header_line.py` prints their paths, which are pasted into `theme/main.html`.
-- The bars on the Work page read their lengths from the results table. The small charts on the home page keep their numbers in `docs/index.md`, so change those by hand.
+- The bars in the results table at the foot of `docs/work.md` read their lengths from the table itself. The small charts beside each project keep their own numbers in the same file, so change those by hand.
 - Gold always means harm caught. Blue always means something harmless flagged.
-- Page titles and introductions are in the front matter of each file (`title`, `lead`).
+- The menu is set in `mkdocs.yml`. Page titles and introductions are in the front matter of each file (`title`, `lead`, and `heading` when the page title differs from its menu name). Put a `lead` in quotes if it contains a colon.
+- Logos, skill icons, thumbnails and book covers are in `docs/images/`. The covers and the list in `docs/books.md` are generated, so change them through `application/covers.py`. It needs the `bookshelf` folder from the geodesic_cv repository: `python3 application/covers.py path/to/application/bookshelf`.
 - With reduced motion switched on, or without JavaScript, nothing moves and everything still reads.
 
 The type and colours follow sampura.org. Fonts are Newsreader and Archivo, from Google Fonts. This is a personal application and is not affiliated with Sampura Research.

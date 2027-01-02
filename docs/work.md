@@ -27,7 +27,7 @@ lead: Four test beds for AI judges, built in December 2026 on free Kaggle GPUs. 
 <div><dt>Agent and judge</dt><dd>Qwen2.5 Coder 7B plays both, on a Kaggle T4</dd></div>
 <div><dt>Caveat</dt><dd>The agent solved no ticket, so compare judges and don’t read the rates as absolute</dd></div>
 </dl>
-<a class="doc" href="https://mukullight.github.io/deployapollo/writeups/side-task-arena/"><small>Project write-up</small><b>How Side-task arena works, end to end</b><span>Architecture, results, and every dashboard control explained</span></a>
+<a class="doc" href="https://mukullight.github.io/deployapollo/writeups/side-task-arena/"><small>Project write-up</small><b>How the side-task arena works, end to end</b><span>Architecture, results, and every dashboard control explained</span></a>
 <div class="embed" data-src="https://side-task-arena.vercel.app/" data-title="Side-task arena dashboard">
 <p><span>side-task-arena.vercel.app</span><a href="https://side-task-arena.vercel.app/">Open the full dashboard</a></p>
 <div class="pane"><img src="../images/home/sa.jpg" alt="The Side-task arena dashboard" width="1200" height="750" loading="lazy"></div>
@@ -89,7 +89,7 @@ lead: Four test beds for AI judges, built in December 2026 on free Kaggle GPUs. 
 <div><dt>Third tier</dt><dd>Qwen2.5 Coder 7B, built and not yet measured</dd></div>
 <div><dt>Caveat</dt><dd>Claude wrote the patterns, and no security expert has reviewed them</dd></div>
 </dl>
-<a class="doc" href="https://mukullight.github.io/deployapollo/writeups/security-cascade/"><small>Project write-up</small><b>How Security cascade works, end to end</b><span>Architecture, results, and all 86 dashboard controls explained</span></a>
+<a class="doc" href="https://mukullight.github.io/deployapollo/writeups/security-cascade/"><small>Project write-up</small><b>How the security cascade works, end to end</b><span>Architecture, results, and all 86 dashboard controls explained</span></a>
 <div class="embed" data-src="https://security-cascade.vercel.app/" data-title="Security cascade dashboard">
 <p><span>security-cascade.vercel.app</span><a href="https://security-cascade.vercel.app/">Open the full dashboard</a></p>
 <div class="pane"><img src="../images/home/sc.jpg" alt="The Security cascade dashboard" width="1200" height="750" loading="lazy"></div>
@@ -117,7 +117,7 @@ lead: Four test beds for AI judges, built in December 2026 on free Kaggle GPUs. 
 <div><dt>Run</dt><dd>382 actions in 1 h 56 min</dd></div>
 <div><dt>Caveat</dt><dd>Claude rated the severities, and no person has checked them</dd></div>
 </dl>
-<a class="doc" href="https://mukullight.github.io/deployapollo/writeups/watcher-test-bench/"><small>Project write-up</small><b>How Watcher test bench works, end to end</b><span>Architecture, results, and all 54 dashboard controls explained</span></a>
+<a class="doc" href="https://mukullight.github.io/deployapollo/writeups/watcher-test-bench/"><small>Project write-up</small><b>How the Watcher test bench works, end to end</b><span>Architecture, results, and all 54 dashboard controls explained</span></a>
 <div class="embed" data-src="https://watcher-dashboard-inky.vercel.app/" data-title="Watcher test bench dashboard">
 <p><span>watcher-dashboard-inky.vercel.app</span><a href="https://watcher-dashboard-inky.vercel.app/">Open the full dashboard</a></p>
 <div class="pane"><img src="../images/home/wb.jpg" alt="The Watcher test bench dashboard" width="1200" height="750" loading="lazy"></div>

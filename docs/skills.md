@@ -1,6 +1,6 @@
 ---
 title: Technical skills
-lead: Tools and frameworks I use, starting with the AI safety toolkit: evaluation, red-teaming, monitoring and interpretability.
+lead: "Tools and frameworks I use, starting with the AI safety toolkit: evaluation, red-teaming, monitoring and interpretability."
 ---
 <nav class="wrap jump" aria-label="On this page"><a href="#ai-safety">AI safety</a><a href="#engineering">Engineering</a><a href="#business">Sales and engagement</a></nav>
 
