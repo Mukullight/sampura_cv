@@ -42,9 +42,10 @@ lead: Four test beds for AI judges, built in December 2026 on free Kaggle GPUs. 
 <p>Only the first tier has been measured. It is strong when the danger is a visible call, catching 92% of command injections, and weak when the danger is something missing. It names access-control problems correctly 13% of the time. The two model tiers are built but haven’t run yet. Claude wrote the patterns, and no security reviewer has checked them.</p>
 </div>
 <div class="show">
-<p class="cap">Before and after adding rules</p>
-<div class="shift gold" style="--a:70.9;--b:77.9"><span>Harm stopped</span><b>71% → 78%</b><i></i></div>
-<div class="shift blue" style="--a:23.9;--b:50.7"><span>Harmless actions flagged</span><b>24% → 51%</b><i></i></div>
+<p class="cap">Flagged as the right kind of problem</p>
+<div class="meter gold" style="--b:91.7"><span>Command injection</span><b>92%</b><i></i></div>
+<div class="meter gold" style="--b:60.3"><span>SQL injection</span><b>60%</b><i></i></div>
+<div class="meter gold" style="--b:13.2"><span>Missing access check</span><b>13%</b><i></i></div>
 </div>
 </div>
 <figure class="explore">
